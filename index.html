@@ -1082,6 +1082,9 @@
     <!-- ─── HTTPS ENFORCEMENT ─── -->
     <script>
         (function enforceHttps() {
+            if (window.location.pathname === '/index.html' && window.history && window.history.replaceState) {
+                window.history.replaceState(null, '', '/' + window.location.search + window.location.hash);
+            }
             if (window.location.protocol === 'http:' && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
                 window.location.href = 'https://' + window.location.host + window.location.pathname + window.location.search;
             }
@@ -1099,8 +1102,8 @@
         <div class="logo">Manicure Home</div>
         <ul class="nav-links">
             <li class="active"><a href="/" onclick="openTab('homeTab', this.parentElement); return false;">Home</a></li>
-            <li><a href="/mobile-manicure.html">Mobile Manicure</a></li>
-            <li><a href="/ingrown-nail-home-service.html">Ingrown Nail Home Service</a></li>
+            <li><a href="/mobile-manicure">Mobile Manicure</a></li>
+            <li><a href="/ingrown-nail-home-service">Ingrown Nail Home Service</a></li>
             <li onclick="openTab('contactTab', this)">Contact</li>
         </ul>
     </nav>
@@ -1208,42 +1211,42 @@
                 <div>
                     <h3 style="color: #6a1b9a; margin-bottom: 20px; font-size: 1.5rem;">Foot Specialist & Treatments</h3>
                     <ul style="list-style: none; padding-left: 0; line-height: 2.2; color: #333;">
-                        <li>✔️ <a href="ingrown-toenail-fingernail-removal-singapore.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail and Fingernail Removal in Singapore</a></li>
-                        <li>✔️ <a href="ingrown-toenail-specialist-sg.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Treatment Plans - Foot Specialist Singapore</a></li>
-                        <li>✔️ <a href="specialised-treatment-plans-foot-specialist.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Treatment Plans - Foot Specialist</a></li>
-                        <li>✔️ <a href="common-toe-ingrown-nails-get-rid-of-ingrown-nails.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Common Toe Ingrown Nails - Get Rid of Ingrown Nails</a></li>
-                        <li>✔️ <a href="ingrown-toenail-pain-relief.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail - Quick & Effective Pain Relief</a></li>
-                        <li>✔️ <a href="ingrown-toenail-removal.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Service</a></li>
-                        <li>✔️ <a href="ingrown-toenail-removal-treatment-in-singapore.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Treatment in Singapore</a></li>
-                        <li>✔️ <a href="ingrown-toenail-removal-treatment-singapore.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Treatment Singapore</a></li>
-                        <li>✔️ <a href="ingrown-toenail-experience.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Care Experience</a></li>
-                        <li>✔️ <a href="cracked-heels-treatment.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Cracked Heels Treatment</a></li>
-                        <li>✔️ <a href="cracked-heels-chinese.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Cracked Heels Treatment (足跟皲裂)</a></li>
-                        <li>✔️ <a href="callus-nail-fungus-treatment.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Callus & Nail Fungus Treatment</a></li>
+                        <li>✔️ <a href="/ingrown-toenail-fingernail-removal-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail and Fingernail Removal in Singapore</a></li>
+                        <li>✔️ <a href="/ingrown-toenail-specialist-sg" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Treatment Plans - Foot Specialist Singapore</a></li>
+                        <li>✔️ <a href="/specialised-treatment-plans-foot-specialist" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Treatment Plans - Foot Specialist</a></li>
+                        <li>✔️ <a href="/common-toe-ingrown-nails-get-rid-of-ingrown-nails" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Common Toe Ingrown Nails - Get Rid of Ingrown Nails</a></li>
+                        <li>✔️ <a href="/ingrown-toenail-pain-relief" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail - Quick & Effective Pain Relief</a></li>
+                        <li>✔️ <a href="/ingrown-toenail-removal" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Service</a></li>
+                        <li>✔️ <a href="/ingrown-toenail-removal-treatment-in-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Treatment in Singapore</a></li>
+                        <li>✔️ <a href="/ingrown-toenail-removal-treatment-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Treatment Singapore</a></li>
+                        <li>✔️ <a href="/ingrown-toenail-experience" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Care Experience</a></li>
+                        <li>✔️ <a href="/cracked-heels-treatment" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Cracked Heels Treatment</a></li>
+                        <li>✔️ <a href="/cracked-heels-chinese" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Cracked Heels Treatment (足跟皲裂)</a></li>
+                        <li>✔️ <a href="/callus-nail-fungus-treatment" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Callus & Nail Fungus Treatment</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 style="color: #6a1b9a; margin-bottom: 20px; font-size: 1.5rem;">Mobile Mani-Pedi & Home Visit Services</h3>
                     <ul style="list-style: none; padding-left: 0; line-height: 2.2; color: #333;">
-                        <li>✔️ <a href="in-home-manicure-pedicure.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">In-Home Manicure and Pedicure Service</a></li>
-                        <li>✔️ <a href="in-home-manicure-pedicure-singapore.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">In-Home Manicure and Pedicure Singapore</a></li>
-                        <li>✔️ <a href="manicure-mobile.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Mobile Manicure Singapore Services</a></li>
-                        <li>✔️ <a href="manicure-doorstep-home-manicure-pedicure.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure Doorstep Home Manicure and Pedicure</a></li>
-                        <li>✔️ <a href="manicure-doorstep-singapore.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure Doorstep Singapore Services</a></li>
-                        <li>✔️ <a href="manicure-housecall-home-visit-nails-services.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure HouseCall: House Call / Home Visit Nails Services</a></li>
-                        <li>✔️ <a href="top-mani-pedi-at-home-singapore.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Top Mani-Pedi At Home Services in Singapore</a></li>
-                        <li>✔️ <a href="elderly-manicure-pedicure-in-home.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Elderly Manicure and Pedicure In Home</a></li>
-                        <li>✔️ <a href="elderly-manicure-and-pedicure-in-home.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Elderly Manicure and Pedicure Care</a></li>
+                        <li>✔️ <a href="/in-home-manicure-pedicure" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">In-Home Manicure and Pedicure Service</a></li>
+                        <li>✔️ <a href="/in-home-manicure-pedicure-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">In-Home Manicure and Pedicure Singapore</a></li>
+                        <li>✔️ <a href="/manicure-mobile" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Mobile Manicure Singapore Services</a></li>
+                        <li>✔️ <a href="/manicure-doorstep-home-manicure-pedicure" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure Doorstep Home Manicure and Pedicure</a></li>
+                        <li>✔️ <a href="/manicure-doorstep-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure Doorstep Singapore Services</a></li>
+                        <li>✔️ <a href="/manicure-housecall-home-visit-nails-services" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure HouseCall: House Call / Home Visit Nails Services</a></li>
+                        <li>✔️ <a href="/top-mani-pedi-at-home-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Top Mani-Pedi At Home Services in Singapore</a></li>
+                        <li>✔️ <a href="/elderly-manicure-pedicure-in-home" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Elderly Manicure and Pedicure In Home</a></li>
+                        <li>✔️ <a href="/elderly-manicure-and-pedicure-in-home" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Elderly Manicure and Pedicure Care</a></li>
                     </ul>
                 </div>
                 <div>
                     <h3 style="color: #6a1b9a; margin-bottom: 20px; font-size: 1.5rem;">Nail Extensions & Luxury Care</h3>
                     <ul style="list-style: none; padding-left: 0; line-height: 2.2; color: #333;">
-                        <li>✔️ <a href="gelish-manicure-nail-extensions.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Gelish Manicure & Nail Extensions</a></li>
-                        <li>✔️ <a href="best-nail-extensions-near-me-singapore.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Best Nail Extensions Near Me in Singapore</a></li>
-                        <li>✔️ <a href="pamper-yourself-home-manicure-pedicure-service.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Pamper Yourself at Home with Manicure and Pedicure Service</a></li>
-                        <li>✔️ <a href="pamper-yourself-home-manicure-pedicure.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Pamper Yourself Home Manicure and Pedicure</a></li>
-                        <li>✔️ <a href="home-manicure-pedicure-singapores-finest-nail-care.html" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Home Manicure and Pedicure | Singapore's Finest Nail Care</a></li>
+                        <li>✔️ <a href="/gelish-manicure-nail-extensions" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Gelish Manicure & Nail Extensions</a></li>
+                        <li>✔️ <a href="/best-nail-extensions-near-me-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Best Nail Extensions Near Me in Singapore</a></li>
+                        <li>✔️ <a href="/pamper-yourself-home-manicure-pedicure-service" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Pamper Yourself at Home with Manicure and Pedicure Service</a></li>
+                        <li>✔️ <a href="/pamper-yourself-home-manicure-pedicure" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Pamper Yourself Home Manicure and Pedicure</a></li>
+                        <li>✔️ <a href="/home-manicure-pedicure-singapores-finest-nail-care" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Home Manicure and Pedicure | Singapore's Finest Nail Care</a></li>
                     </ul>
                 </div>
             </div>
@@ -1306,7 +1309,7 @@
 
     <!-- ─── FOOTER ─── -->
     <footer>
-        &copy; 2024 Manicure Home. All rights reserved.<br />
+        &copy; 2026 Manicure Home. All rights reserved.<br />
         <span style="font-size: 0.8rem; color: #777;">Singapore Mobile Salon Services</span>
     </footer>
 

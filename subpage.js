@@ -1,3 +1,12 @@
+(function cleanUrl() {
+    if (window.location.pathname.endsWith('.html') && window.history && window.history.replaceState) {
+        const cleanPath = window.location.pathname === '/index.html'
+            ? '/'
+            : window.location.pathname.replace(/\.html$/, '');
+        window.history.replaceState(null, '', cleanPath + window.location.search + window.location.hash);
+    }
+})();
+
 (function initSparkles() {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = document.getElementById('sparkleCanvas');
