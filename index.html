@@ -355,32 +355,23 @@
         }
 
         /* ─── RESPONSIVE POSTER GALLERY ─── */
-        .poster-group-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #6a1b9a;
-            text-align: center;
-            margin: 34px auto 18px;
-            letter-spacing: 0.01em;
-        }
-
-        .poster-group-title:first-of-type {
-            margin-top: 8px;
+        .poster-gallery-panel {
+            max-inline-size: 1220px;
+            margin: 0 auto 48px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.84);
+            border-radius: 24px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 36px rgba(106, 27, 154, 0.08);
         }
 
         .poster-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
-            max-inline-size: 1200px;
-            margin: 0 auto 24px;
-            padding-inline: 10px;
+            gap: 18px;
             align-items: start;
-        }
-
-        .poster-grid--last {
-            margin-bottom: 60px;
         }
 
         .poster-card {
@@ -909,10 +900,13 @@
 
         /* ─── RESPONSIVE BREAKPOINTS ─── */
         @media (max-width: 899px) {
+            .poster-gallery-panel {
+                padding: 12px;
+                border-radius: 20px;
+            }
             .poster-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 16px;
-                padding-inline: 4px;
+                gap: 12px;
             }
             .poster-card--wide {
                 grid-column: 1 / -1;
@@ -926,32 +920,31 @@
         }
 
         @media (max-width: 768px) {
-            .poster-group-title {
-                font-size: 1.15rem;
-                margin: 26px auto 14px;
+            .poster-gallery-panel {
+                padding: 8px;
+                margin-bottom: 36px;
+                border-radius: 16px;
+                background: rgba(255, 255, 255, 0.9);
             }
             .poster-grid {
-                gap: 12px;
-                margin-bottom: 18px;
-            }
-            .poster-grid--last {
-                margin-bottom: 44px;
+                gap: 8px;
             }
             .poster-card {
-                border-radius: 14px;
+                border-radius: 12px;
             }
             .poster-caption {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 6px;
-                padding: 10px 10px 12px;
+                gap: 4px;
+                padding: 8px 9px 10px;
             }
             .poster-title {
-                font-size: 0.84rem;
+                font-size: 0.82rem;
+                line-height: 1.2;
             }
             .poster-price {
-                font-size: 0.8rem;
-                padding: 2px 9px;
+                font-size: 0.78rem;
+                padding: 2px 8px;
             }
             .lightbox-stage {
                 padding-inline: 0;
@@ -982,7 +975,7 @@
                 padding: 5px 12px;
             }
             .tab-content {
-                padding: 145px 12px 40px;
+                padding: 145px 8px 40px;
             }
             .hero {
                 padding: 30px 12px 30px;
@@ -1137,127 +1130,118 @@
         <h2 class="section-title">Our Service Posters</h2>
         <p class="section-subtitle-center">Tap any poster to enlarge and browse the full price list.</p>
         
-        <h3 class="poster-group-title">Classic Services</h3>
-        <div class="poster-grid">
-            <button type="button" class="poster-card" aria-label="View poster: Classic Manicure $98">
-                <div class="poster-media">
-                    <img src="poster-classic-manicure-98.jpg" alt="Classic Manicure $98" width="864" height="1152" fetchpriority="high" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Classic Manicure</span>
-                    <span class="poster-price">$98</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Classic Pedicure $110">
-                <div class="poster-media">
-                    <img src="poster-classic-pedicure-110.jpg" alt="Classic Pedicure $110" width="864" height="1152" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Classic Pedicure</span>
-                    <span class="poster-price">$110</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Classic Manicure &amp; Classic Pedicure Combo $139">
-                <div class="poster-media poster-media--tall">
-                    <img src="poster-classic-manicure-pedicure-139.jpg" alt="Classic Manicure &amp; Classic Pedicure Combo $139" width="768" height="1307" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Classic Mani &amp; Pedi</span>
-                    <span class="poster-price">$139</span>
-                </div>
-            </button>
+        <div class="poster-gallery-panel">
+            <div class="poster-grid">
+                <button type="button" class="poster-card" aria-label="View poster: Classic Manicure $98">
+                    <div class="poster-media">
+                        <img src="poster-classic-manicure-98.jpg" alt="Classic Manicure $98" width="864" height="1152" fetchpriority="high" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Classic Manicure</span>
+                        <span class="poster-price">$98</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Classic Pedicure $110">
+                    <div class="poster-media">
+                        <img src="poster-classic-pedicure-110.jpg" alt="Classic Pedicure $110" width="864" height="1152" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Classic Pedicure</span>
+                        <span class="poster-price">$110</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Classic Manicure &amp; Classic Pedicure Combo $139">
+                    <div class="poster-media poster-media--tall">
+                        <img src="poster-classic-manicure-pedicure-139.jpg" alt="Classic Manicure &amp; Classic Pedicure Combo $139" width="768" height="1307" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Classic Mani &amp; Pedi</span>
+                        <span class="poster-price">$139</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Gelish Manicure &amp; Gelish Pedicure Combo $168">
+                    <div class="poster-media poster-media--tall">
+                        <img src="poster-gelish-manicure-pedicure-168.jpg" alt="Gelish Manicure &amp; Gelish Pedicure Combo $168" width="768" height="1308" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Gelish Mani &amp; Pedi</span>
+                        <span class="poster-price">$168</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Gelish Manicure &amp; Pedicure Cat Eye Combo $168">
+                    <div class="poster-media">
+                        <img src="poster-gelish-manicure-pedicure-cat-eye-168.jpg" alt="Gelish Manicure &amp; Gelish Pedicure Special Combo $168 - Cat Eye Nails Design" width="864" height="1152" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Gelish Cat Eye Combo</span>
+                        <span class="poster-price">$168</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Nail Extensions Before and After $175">
+                    <div class="poster-media">
+                        <img src="poster-nail-extensions-175.jpg" alt="Nail Extensions Before and After $175" width="864" height="1152" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Nail Extensions</span>
+                        <span class="poster-price">$175</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure with Cracked Heels Removal Treatment $139">
+                    <div class="poster-media">
+                        <img src="poster-cracked-heels-removal-139.jpg" alt="Mobile Home Service Pedicure with Cracked Heels Removal Treatment - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Cracked Heels Pedicure</span>
+                        <span class="poster-price">$139</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure Ingrown Nail Removal $139">
+                    <div class="poster-media">
+                        <img src="poster-ingrown-nail-remove-139.jpg" alt="Mobile Home Service Pedicure Ingrown Nail Remove - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Ingrown Nail Removal</span>
+                        <span class="poster-price">$139</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure with Callus Removal Treatment $139">
+                    <div class="poster-media">
+                        <img src="poster-callus-removal-139.jpg" alt="Mobile Home Service Pedicure with Remove Callus Treatment - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Callus Removal Pedicure</span>
+                        <span class="poster-price">$139</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Men Classic Manicure &amp; Pedicure Combo $139">
+                    <div class="poster-media">
+                        <img src="poster-men-classic-manicure-pedicure-139.jpg" alt="Men Classic Manicure &amp; Men Classic Pedicure Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Men Classic Combo</span>
+                        <span class="poster-price">$139</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Hospital Manicure, Pedicure / Bed Patient Medicare Pedicure $169">
+                    <div class="poster-media">
+                        <img src="poster-hospital-bed-patient-pedicure-169.jpg" alt="Hospital Manicure, Pedicure / Bed Patient Medicare Pedicure $169" width="864" height="1152" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Hospital &amp; Bedside Care</span>
+                        <span class="poster-price">$169</span>
+                    </div>
+                </button>
+                <button type="button" class="poster-card" aria-label="View poster: Female &amp; Male Elderly Manicure Pedicure Combo $139">
+                    <div class="poster-media poster-media--tall">
+                        <img src="poster-elderly-manicure-pedicure-139.jpg" alt="Female &amp; Male Elderly Manicure Pedicure Combo $139" width="768" height="1307" loading="lazy" decoding="async" />
+                    </div>
+                    <div class="poster-caption">
+                        <span class="poster-title">Elderly Mani &amp; Pedi</span>
+                        <span class="poster-price">$139</span>
+                    </div>
+                </button>
+            </div>
         </div>
-        <h3 class="poster-group-title">Gelish &amp; Extensions</h3>
-        <div class="poster-grid">
-            <button type="button" class="poster-card" aria-label="View poster: Gelish Manicure &amp; Gelish Pedicure Combo $168">
-                <div class="poster-media poster-media--tall">
-                    <img src="poster-gelish-manicure-pedicure-168.jpg" alt="Gelish Manicure &amp; Gelish Pedicure Combo $168" width="768" height="1308" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Gelish Mani &amp; Pedi</span>
-                    <span class="poster-price">$168</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Gelish Manicure &amp; Pedicure Cat Eye Combo $168">
-                <div class="poster-media">
-                    <img src="poster-gelish-manicure-pedicure-cat-eye-168.jpg" alt="Gelish Manicure &amp; Gelish Pedicure Special Combo $168 - Cat Eye Nails Design" width="864" height="1152" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Gelish Cat Eye Combo</span>
-                    <span class="poster-price">$168</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Nail Extensions Before and After $175">
-                <div class="poster-media">
-                    <img src="poster-nail-extensions-175.jpg" alt="Nail Extensions Before and After $175" width="864" height="1152" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Nail Extensions</span>
-                    <span class="poster-price">$175</span>
-                </div>
-            </button>
-        </div>
-        <h3 class="poster-group-title">Foot Care Treatments</h3>
-        <div class="poster-grid">
-            <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure with Cracked Heels Removal Treatment $139">
-                <div class="poster-media">
-                    <img src="poster-cracked-heels-removal-139.jpg" alt="Mobile Home Service Pedicure with Cracked Heels Removal Treatment - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Cracked Heels Pedicure</span>
-                    <span class="poster-price">$139</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure Ingrown Nail Removal $139">
-                <div class="poster-media">
-                    <img src="poster-ingrown-nail-remove-139.jpg" alt="Mobile Home Service Pedicure Ingrown Nail Remove - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Ingrown Nail Removal</span>
-                    <span class="poster-price">$139</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure with Callus Removal Treatment $139">
-                <div class="poster-media">
-                    <img src="poster-callus-removal-139.jpg" alt="Mobile Home Service Pedicure with Remove Callus Treatment - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Callus Removal Pedicure</span>
-                    <span class="poster-price">$139</span>
-                </div>
-            </button>
-        </div>
-        <h3 class="poster-group-title">Men, Elderly &amp; Hospital Care</h3>
-        <div class="poster-grid poster-grid--last">
-            <button type="button" class="poster-card" aria-label="View poster: Men Classic Manicure &amp; Pedicure Combo $139">
-                <div class="poster-media">
-                    <img src="poster-men-classic-manicure-pedicure-139.jpg" alt="Men Classic Manicure &amp; Men Classic Pedicure Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Men Classic Combo</span>
-                    <span class="poster-price">$139</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Female &amp; Male Elderly Manicure Pedicure Combo $139">
-                <div class="poster-media poster-media--tall">
-                    <img src="poster-elderly-manicure-pedicure-139.jpg" alt="Female &amp; Male Elderly Manicure Pedicure Combo $139" width="768" height="1307" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Elderly Mani &amp; Pedi</span>
-                    <span class="poster-price">$139</span>
-                </div>
-            </button>
-            <button type="button" class="poster-card" aria-label="View poster: Hospital Manicure, Pedicure / Bed Patient Medicare Pedicure $169">
-                <div class="poster-media">
-                    <img src="poster-hospital-bed-patient-pedicure-169.jpg" alt="Hospital Manicure, Pedicure / Bed Patient Medicare Pedicure $169" width="864" height="1152" loading="lazy" decoding="async" />
-                </div>
-                <div class="poster-caption">
-                    <span class="poster-title">Hospital &amp; Bedside Care</span>
-                    <span class="poster-price">$169</span>
-                </div>
-            </button>
-        </div>
-
         <!-- ─── SEO OPTIMIZATION: Internal Links for Keyword Crawling ─── -->
         <section class="seo-services" style="margin-top: 60px; padding: 40px; background: rgba(255,255,255,0.75); border-radius: 25px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 10px 40px rgba(106, 27, 154, 0.05);">
             <h2 class="section-title" style="margin-top: 0;">Our Specialised At-Home Services in Singapore</h2>
