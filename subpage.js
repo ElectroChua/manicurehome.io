@@ -61,14 +61,24 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
+    let rafId = null;
     function animate() {
+        if (document.hidden) {
+            rafId = null;
+            return;
+        }
         ctx.clearRect(0, 0, width, height);
         for (let i = 0; i < sparkles.length; i++) {
             sparkles[i].update();
             sparkles[i].draw();
         }
-        requestAnimationFrame(animate);
+        rafId = requestAnimationFrame(animate);
     }
+    document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && rafId === null) {
+            rafId = requestAnimationFrame(animate);
+        }
+    });
     animate();
 })();
 

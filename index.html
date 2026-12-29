@@ -105,6 +105,11 @@
     <link rel="manifest" href="site.webmanifest">
     <meta name="msapplication-TileColor" content="#6a1b9a">
     <meta name="theme-color" content="#ffffff">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Manicure Home">
+    <meta name="format-detection" content="telephone=no">
 
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
@@ -180,10 +185,16 @@
             padding: 0;
             box-sizing: border-box;
         }
+        html {
+            color-scheme: light;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
         html, body {
             width: 100%;
             overflow-x: hidden;
-            -webkit-text-size-adjust: 100%;
+            overflow-x: clip;
             -webkit-tap-highlight-color: transparent;
         }
 
@@ -191,20 +202,36 @@
             font-family: 'Poppins', sans-serif;
             background: linear-gradient(180deg, #fffaf7 0%, #fdf1f4 45%, #f7eff7 100%);
             min-height: 100vh;
+            min-height: 100dvh;
+            overscroll-behavior-y: none;
             color: #1a1a1a;
             line-height: 1.6;
             display: flex;
             flex-direction: column;
             position: relative;
         }
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        a, button, input, select, summary {
+            touch-action: manipulation;
+        }
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #6a1b9a;
+            outline-offset: 2px;
+        }
 
         /* ─── BACKGROUND ─── */
         .bg-image {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             background-image: url('backgound.jpeg');
             background-size: cover;
             background-position: center center;
@@ -223,11 +250,12 @@
         nav {
             position: fixed;
             top: 0;
+            inset-inline: 0;
             width: 100%;
             background-color: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            padding: 15px 30px;
+            padding: max(14px, env(safe-area-inset-top)) max(30px, env(safe-area-inset-right)) 14px max(30px, env(safe-area-inset-left));
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
             display: flex;
             justify-content: space-between;
@@ -235,6 +263,12 @@
             z-index: 1000;
             flex-wrap: wrap;
             gap: 10px;
+        }
+        .nav-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
         }
         .logo {
             font-family: 'Dancing Script', cursive;
@@ -247,62 +281,135 @@
             letter-spacing: 1px;
             font-weight: bold;
             flex-shrink: 0;
+            line-height: 1.1;
+        }
+        .nav-mobile-actions {
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-mobile-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            min-height: 40px;
+            border-radius: 999px;
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.3);
+            white-space: nowrap;
+        }
+        .nav-mobile-wa svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        .nav-toggle {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(106, 27, 154, 0.18);
+            background: rgba(255, 255, 255, 0.95);
+            color: #4a235a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .nav-toggle svg {
+            width: 22px;
+            height: 22px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .nav-toggle .icon-close {
+            display: none;
+        }
+        .nav-toggle[aria-expanded="true"] .icon-menu {
+            display: none;
+        }
+        .nav-toggle[aria-expanded="true"] .icon-close {
+            display: block;
         }
         .nav-links {
             list-style: none;
             display: flex;
-            gap: 12px;
+            gap: 10px;
             flex-wrap: wrap;
             align-items: center;
         }
         .nav-links li {
-            cursor: pointer;
             font-weight: 600;
-            font-size: 0.95rem;
+            font-size: 0.93rem;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: #555;
-            padding: 6px 14px;
             border-radius: 25px;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
             -webkit-touch-callout: none;
             user-select: none;
         }
-        .nav-links li a {
+        .nav-links li a,
+        .nav-links li .nav-tab-btn {
             color: inherit;
             text-decoration: none;
             display: block;
+            padding: 8px 14px;
+            border-radius: 25px;
+            font: inherit;
+            text-transform: inherit;
+            letter-spacing: inherit;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+            width: 100%;
+            text-align: center;
         }
-        .nav-links li:hover, .nav-links li.active {
+        .nav-links li.active {
             color: #fff;
             background: linear-gradient(135deg, #6a1b9a 0%, #ff4081 100%);
             box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
         }
+        @media (hover: hover) and (pointer: fine) {
+            .nav-links li:not(.nav-wa):hover {
+                color: #fff;
+                background: linear-gradient(135deg, #6a1b9a 0%, #ff4081 100%);
+                box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+            }
+            .nav-links li.nav-wa a:hover,
+            .nav-mobile-wa:hover {
+                background: #128C7E;
+                color: #fff;
+            }
+        }
         .nav-links li:active {
-            transform: scale(0.95);
+            transform: scale(0.96);
         }
         .nav-links li.nav-wa a {
             background: #25D366;
             color: #fff;
-            padding: 6px 14px;
+            padding: 8px 15px;
             border-radius: 25px;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 6px;
             box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
         }
-        .nav-links li.nav-wa {
-            padding: 0;
-            background: none;
-            box-shadow: none;
-        }
-        .nav-links li.nav-wa:hover {
-            background: none;
-            box-shadow: none;
-        }
-        .nav-links li.nav-wa a:hover {
-            background: #128C7E;
-            color: #fff;
+        .nav-links li.nav-mobile-only {
+            display: none;
         }
         .nav-wa svg {
             width: 15px;
@@ -388,10 +495,12 @@
             box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
             transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
         }
-        .wa-primary-btn:hover {
-            background: #128C7E;
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px rgba(18, 140, 126, 0.42);
+        @media (hover: hover) and (pointer: fine) {
+            .wa-primary-btn:hover {
+                background: #128C7E;
+                transform: translateY(-2px);
+                box-shadow: 0 14px 30px rgba(18, 140, 126, 0.42);
+            }
         }
         .wa-primary-btn:active {
             transform: scale(0.97);
@@ -452,15 +561,18 @@
             font-size: 0.85rem;
             font-weight: 600;
             padding: 8px 16px;
+            min-height: 40px;
             border-radius: 999px;
             cursor: pointer;
             transition: all 0.2s ease;
             white-space: nowrap;
             touch-action: manipulation;
         }
-        .filter-pill:hover {
-            border-color: #ff4081;
-            color: #6a1b9a;
+        @media (hover: hover) and (pointer: fine) {
+            .filter-pill:hover {
+                border-color: #ff4081;
+                color: #6a1b9a;
+            }
         }
         .filter-pill[aria-pressed="true"] {
             background: linear-gradient(135deg, #6a1b9a 0%, #ff4081 100%);
@@ -849,8 +961,6 @@
             aspect-ratio: 3 / 4;
             overflow: hidden;
             background: #fbf2ed;
-            display: grid;
-            place-items: center;
         }
 
         .poster-media--tall {
@@ -858,17 +968,15 @@
             aspect-ratio: 3 / 4;
         }
 
-        .poster-media--tall img {
-            object-fit: contain;
-        }
-
         .poster-media--dark {
             background: #181818;
         }
 
         .poster-media img {
-            inline-size: 100%;
-            block-size: 100%;
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             display: block;
             object-fit: cover;
             object-position: center;
@@ -876,6 +984,10 @@
             -webkit-touch-callout: none;
             -webkit-user-drag: none;
             user-select: none;
+        }
+
+        .poster-media--tall img {
+            object-fit: contain;
         }
 
         .poster-caption {
@@ -935,6 +1047,7 @@
             max-inline-size: none;
             max-block-size: none;
             inline-size: 100%;
+            block-size: 100vh;
             block-size: 100dvh;
             background: transparent;
             color: #ffffff;
@@ -1026,6 +1139,7 @@
         .lightbox-content {
             display: block;
             max-inline-size: 100%;
+            max-block-size: calc(100vh - 150px);
             max-block-size: calc(100dvh - 150px);
             inline-size: auto;
             block-size: auto;
@@ -1140,8 +1254,10 @@
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
             text-decoration: none;
         }
-        .social-links a:hover {
-            transform: scale(1.1) rotate(4deg);
+        @media (hover: hover) and (pointer: fine) {
+            .social-links a:hover {
+                transform: scale(1.1) rotate(4deg);
+            }
         }
         .social-links a:active {
             transform: scale(0.92);
@@ -1241,11 +1357,13 @@
             text-decoration: none;
             animation: pulse-green 2.8s infinite;
         }
-        .whatsapp-float:hover {
-            background: #128C7E;
-            transform: scale(1.06) translateY(-3px);
-            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.6);
-            color: #FFF;
+        @media (hover: hover) and (pointer: fine) {
+            .whatsapp-float:hover {
+                background: #128C7E;
+                transform: scale(1.06) translateY(-3px);
+                box-shadow: 0 10px 26px rgba(37, 211, 102, 0.6);
+                color: #FFF;
+            }
         }
         .whatsapp-float:active {
             transform: scale(0.95);
@@ -1354,6 +1472,158 @@
             color: #fff;
         }
 
+        /* ─── QUICK WHATSAPP BOOKING HELPER ─── */
+        .qb-subtitle {
+            text-align: center;
+            color: #555;
+            font-size: 0.94rem;
+            margin: -14px auto 22px;
+            max-width: 580px;
+        }
+        .quick-book-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px 16px;
+            max-width: 780px;
+            margin: 0 auto;
+        }
+        .qb-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: left;
+            min-width: 0;
+        }
+        .qb-field--wide {
+            grid-column: 1 / -1;
+        }
+        .qb-field label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #4a235a;
+        }
+        .qb-field input,
+        .qb-field select {
+            width: 100%;
+            min-height: 46px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(106, 27, 154, 0.2);
+            background-color: #ffffff;
+            color: #1a1a1a;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+            line-height: 1.3;
+            color-scheme: light;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .qb-field select {
+            -webkit-appearance: none;
+            appearance: none;
+            padding-right: 38px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236a1b9a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 16px 16px;
+        }
+        .qb-field input:focus,
+        .qb-field select:focus {
+            border-color: #6a1b9a;
+            box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.14);
+            outline: none;
+        }
+        .qb-submit-wrap {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px;
+        }
+        .qb-submit {
+            border: 0;
+            cursor: pointer;
+            min-height: 48px;
+            width: 100%;
+            max-width: 340px;
+        }
+        .qb-note {
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+            margin: 0;
+        }
+
+        /* ─── STICKY MOBILE BOTTOM ACTION BAR ─── */
+        .mobile-sticky-bar {
+            display: none;
+            position: fixed;
+            inset-inline: 0;
+            bottom: 0;
+            z-index: 9990;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(106, 27, 154, 0.14);
+            box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.1);
+            padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+            gap: 10px;
+        }
+        .mobile-sticky-bar a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .mobile-sticky-bar svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+        .msb-call {
+            flex: 0 0 36%;
+            background: #fff;
+            color: #6a1b9a;
+            border: 1.5px solid rgba(106, 27, 154, 0.28);
+        }
+        .msb-wa {
+            flex: 1 1 auto;
+            background: #25D366;
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
+        }
+        .msb-wa svg {
+            fill: currentColor;
+        }
+
+        /* ─── FALLBACKS & REDUCED MOTION ─── */
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            nav,
+            .poster-gallery-panel,
+            .contact-box,
+            footer,
+            .mobile-sticky-bar {
+                background-color: rgba(255, 255, 255, 0.97);
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
         /* ─── RESPONSIVE BREAKPOINTS ─── */
         @media (max-width: 899px) {
             .poster-gallery-panel {
@@ -1421,40 +1691,68 @@
                 font-size: 0.85rem;
             }
             nav {
-                padding: 10px 12px;
+                padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
                 flex-direction: column;
-                align-items: center;
-                gap: 6px;
+                align-items: stretch;
+                gap: 0;
+            }
+            .nav-bar {
+                width: 100%;
             }
             .logo {
                 font-size: 1.65rem;
                 line-height: 1.1;
             }
-            .nav-links {
-                gap: 6px;
-                justify-content: flex-start;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                max-width: 100%;
-                padding-bottom: 2px;
-                scrollbar-width: none;
+            .nav-mobile-actions {
+                display: inline-flex;
             }
-            .nav-links::-webkit-scrollbar {
+            .nav-links {
                 display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                gap: 6px;
+                padding-top: 10px;
+                margin-top: 10px;
+                border-top: 1px solid rgba(106, 27, 154, 0.1);
+            }
+            .nav-links.is-open {
+                display: flex;
             }
             .nav-links li {
-                font-size: 0.74rem;
-                padding: 5px 11px;
-                white-space: nowrap;
-                flex-shrink: 0;
+                font-size: 0.88rem;
+                width: 100%;
+            }
+            .nav-links li a,
+            .nav-links li .nav-tab-btn {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 10px 14px;
+            }
+            .nav-links li.nav-wa {
+                display: none;
+            }
+            .nav-links li.nav-mobile-only {
+                display: block;
+            }
+            .nav-links li.nav-mobile-only a {
+                border: 1px solid rgba(106, 27, 154, 0.22);
+                color: #6a1b9a;
+                background: #fff;
             }
             .tab-content {
-                padding: 108px 8px 40px;
+                padding: calc(82px + env(safe-area-inset-top)) 10px 36px;
             }
             .hero {
-                padding: 18px 8px 20px;
+                padding: 16px 8px 20px;
             }
             .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .quick-book-form {
                 grid-template-columns: 1fr;
                 gap: 12px;
             }
@@ -1466,20 +1764,22 @@
                 font-size: 1.6rem;
             }
             .filter-bar {
-                justify-content: flex-start;
-                flex-wrap: nowrap;
-                overflow-x: auto;
-                padding: 2px 2px 6px;
-                margin-bottom: 14px;
-                scrollbar-width: none;
-            }
-            .filter-bar::-webkit-scrollbar {
-                display: none;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 7px;
+                padding: 0 2px;
+                margin: -14px auto 16px;
             }
             .filter-pill {
-                font-size: 0.8rem;
-                padding: 7px 14px;
-                flex-shrink: 0;
+                font-size: 0.78rem;
+                padding: 7px 13px;
+                min-height: 38px;
+            }
+            .mobile-sticky-bar {
+                display: flex;
+            }
+            footer {
+                padding-bottom: calc(92px + env(safe-area-inset-bottom));
             }
             .hero h1 {
                 font-size: 2.2rem;
@@ -1533,30 +1833,23 @@
                 font-size: 0.8rem;
             }
             .whatsapp-float {
-                width: 56px;
-                height: 56px;
-                bottom: 18px;
-                right: 16px;
-            }
-            .whatsapp-float svg {
-                width: 30px;
-                height: 30px;
+                display: none;
             }
             .lightbox-close {
                 font-size: 28px;
             }
             .lightbox-content {
+                max-block-size: calc(100vh - 190px);
                 max-block-size: calc(100dvh - 190px);
             }
         }
 
         @media (max-width: 480px) {
             .logo {
-                font-size: 1.6rem;
+                font-size: 1.55rem;
             }
             .nav-links li {
-                font-size: 0.7rem;
-                padding: 4px 10px;
+                font-size: 0.85rem;
             }
             .hero h1 {
                 font-size: 1.8rem;
@@ -1617,13 +1910,23 @@
     <div class="bg-image"></div>
 
     <!-- ─── NAV ─── -->
-    <nav>
-        <a href="/" class="logo" onclick="openTab('homeTab', document.querySelector('.nav-links li')); return false;">Manicure Home</a>
-        <ul class="nav-links">
+    <nav aria-label="Main navigation">
+        <div class="nav-bar">
+            <a href="/" class="logo" onclick="openTab('homeTab', document.querySelector('.nav-links li')); return false;">Manicure Home</a>
+            <div class="nav-mobile-actions">
+                <a href="https://wa.me/6588497676?text=Hi%20Manicure%20Home%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="nav-mobile-wa track-whatsapp" aria-label="Book on WhatsApp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>WhatsApp</span></a>
+                <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+                    <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+        <ul class="nav-links" id="primaryNav">
             <li class="active"><a href="/" onclick="openTab('homeTab', this.parentElement); return false;">Home</a></li>
             <li><a href="/mobile-manicure">Mobile Manicure</a></li>
             <li><a href="/ingrown-nail-home-service">Ingrown Nail Care</a></li>
-            <li onclick="openTab('contactTab', this)">Contact</li>
+            <li><button type="button" class="nav-tab-btn" onclick="openTab('contactTab', this.parentElement)">Contact</button></li>
+            <li class="nav-mobile-only"><a href="tel:+6588497676" class="track-call">Call +65 88497676</a></li>
             <li class="nav-wa"><a href="https://wa.me/6588497676?text=Hi%20Manicure%20Home%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="track-whatsapp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>WhatsApp</span></a></li>
         </ul>
     </nav>
@@ -1788,6 +2091,55 @@
                 </button>
             </div>
         </div>
+        <!-- ─── QUICK WHATSAPP BOOKING HELPER ─── -->
+        <section class="info-panel" aria-labelledby="quick-book-title">
+            <h2 id="quick-book-title" class="section-title">Quick WhatsApp Booking</h2>
+            <p class="qb-subtitle">Pick your service, timing, and area — we'll open WhatsApp with your details pre-filled.</p>
+            <form id="quickBookForm" class="quick-book-form" novalidate>
+                <div class="qb-field qb-field--wide">
+                    <label for="qbService">Service</label>
+                    <select id="qbService" name="service" required>
+                        <option value="Classic Manicure ($98)">Classic Manicure ($98)</option>
+                        <option value="Classic Pedicure ($110)">Classic Pedicure ($110)</option>
+                        <option value="Classic Mani &amp; Pedi Combo ($139)">Classic Mani &amp; Pedi Combo ($139)</option>
+                        <option value="Gelish Manicure ($110)">Gelish Manicure ($110)</option>
+                        <option value="Gelish Pedicure ($120)">Gelish Pedicure ($120)</option>
+                        <option value="Gelish Mani &amp; Pedi Combo ($168)">Gelish Mani &amp; Pedi Combo ($168)</option>
+                        <option value="Gelish Cat Eye Combo ($168)">Gelish Cat Eye Combo ($168)</option>
+                        <option value="Nail Extensions ($175)">Nail Extensions ($175)</option>
+                        <option value="Cracked Heels Pedicure ($139)">Cracked Heels Pedicure ($139)</option>
+                        <option value="Ingrown Nail Removal ($139)">Ingrown Nail Removal ($139)</option>
+                        <option value="Callus Removal Pedicure ($139)">Callus Removal Pedicure ($139)</option>
+                        <option value="Elderly Mani &amp; Pedi Combo ($139)">Elderly Mani &amp; Pedi Combo ($139)</option>
+                        <option value="Men Classic Combo ($139)">Men Classic Combo ($139)</option>
+                        <option value="Hospital &amp; Bedside Care ($169)">Hospital &amp; Bedside Care ($169)</option>
+                        <option value="Multiple Services / Family Package">Multiple Services / Family Package</option>
+                    </select>
+                </div>
+                <div class="qb-field">
+                    <label for="qbDate">Preferred Date</label>
+                    <input type="date" id="qbDate" name="date" />
+                </div>
+                <div class="qb-field">
+                    <label for="qbTime">Preferred Time</label>
+                    <select id="qbTime" name="time">
+                        <option value="Earliest Available">Earliest Available</option>
+                        <option value="Morning (9 AM – 12 PM)">Morning (9 AM – 12 PM)</option>
+                        <option value="Afternoon (12 PM – 4 PM)">Afternoon (12 PM – 4 PM)</option>
+                        <option value="Evening (4 PM – 8 PM)">Evening (4 PM – 8 PM)</option>
+                    </select>
+                </div>
+                <div class="qb-field qb-field--wide">
+                    <label for="qbArea">Postal Code or Area (optional)</label>
+                    <input type="text" id="qbArea" name="area" maxlength="40" autocomplete="postal-code" placeholder="e.g. 520123 or Tampines" />
+                </div>
+                <div class="qb-submit-wrap">
+                    <button type="submit" class="wa-primary-btn qb-submit"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>Book via WhatsApp</span></button>
+                    <p class="qb-note">No payment needed now &middot; Replying daily 9 AM – 8 PM</p>
+                </div>
+            </form>
+        </section>
+
         <!-- ─── HOW IT WORKS ─── -->
         <section class="info-panel" aria-labelledby="how-title">
             <h2 id="how-title" class="section-title">How Booking Works</h2>
@@ -1991,6 +2343,12 @@
         </div>
     </dialog>
 
+    <!-- ─── STICKY MOBILE BOTTOM ACTION BAR ─── -->
+    <div class="mobile-sticky-bar" id="mobileStickyBar" role="region" aria-label="Quick booking actions">
+        <a href="tel:+6588497676" class="msb-call track-call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a>
+        <a href="https://wa.me/6588497676?text=Hi%20Manicure%20Home%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="msb-wa track-whatsapp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>Book on WhatsApp</span></a>
+    </div>
+
     <!-- ─── COOKIE CONSENT BANNER ─── -->
     <div id="cookieBanner" class="cookie-banner hidden">
         <p>
@@ -2071,20 +2429,59 @@
             updateWhatsAppPosition();
         })();
 
-        // ─── DYNAMIC WHATSAPP POSITIONING ───
+        // ─── DYNAMIC WHATSAPP & COOKIE BANNER POSITIONING ───
         function updateWhatsAppPosition() {
             const cookieBanner = document.getElementById('cookieBanner');
             const whatsappBtn = document.getElementById('whatsappFloat');
-            if (!cookieBanner.classList.contains('hidden')) {
-                const bannerHeight = cookieBanner.offsetHeight;
-                whatsappBtn.style.bottom = (bannerHeight + 20) + 'px';
+            const stickyBar = document.getElementById('mobileStickyBar');
+            const isMobile = window.innerWidth <= 768;
+
+            if (isMobile) {
+                const barHeight = stickyBar ? stickyBar.offsetHeight : 0;
+                cookieBanner.style.bottom = cookieBanner.classList.contains('hidden') ? '0px' : (barHeight + 'px');
             } else {
-                if (window.innerWidth <= 768) {
-                    whatsappBtn.style.bottom = '20px';
+                cookieBanner.style.bottom = '0px';
+                if (!cookieBanner.classList.contains('hidden')) {
+                    const bannerHeight = cookieBanner.offsetHeight;
+                    whatsappBtn.style.bottom = (bannerHeight + 20) + 'px';
                 } else {
                     whatsappBtn.style.bottom = '30px';
                 }
             }
+        }
+
+        // ─── MOBILE NAVIGATION DRAWER ───
+        const navToggle = document.getElementById('navToggle');
+        const primaryNav = document.getElementById('primaryNav');
+        function setMobileMenuOpen(open) {
+            if (!navToggle || !primaryNav) return;
+            primaryNav.classList.toggle('is-open', open);
+            navToggle.setAttribute('aria-expanded', String(open));
+        }
+        if (navToggle && primaryNav) {
+            navToggle.addEventListener('click', function () {
+                const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+                setMobileMenuOpen(!isOpen);
+            });
+            primaryNav.querySelectorAll('a, button').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    setMobileMenuOpen(false);
+                });
+            });
+            document.addEventListener('click', function (event) {
+                if (navToggle.getAttribute('aria-expanded') === 'true' && !event.target.closest('nav')) {
+                    setMobileMenuOpen(false);
+                }
+            });
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+                    setMobileMenuOpen(false);
+                    navToggle.focus();
+                }
+            });
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 768) setMobileMenuOpen(false);
+            });
         }
 
         window.addEventListener('resize', updateWhatsAppPosition);
@@ -2104,6 +2501,7 @@
 
             document.getElementById(tabName).style.display = 'block';
             if (element) element.classList.add('active');
+            setMobileMenuOpen(false);
             window.scrollTo({ top: 0, behavior: 'smooth' });
             
             // Track tab switch event
@@ -2192,6 +2590,7 @@
                 posterItems = visible.map(buildItem);
                 const idx = Math.max(0, visible.indexOf(card));
                 showPoster(idx);
+                document.body.classList.add('modal-open');
                 if (typeof lightbox.showModal === 'function') {
                     lightbox.showModal();
                 } else {
@@ -2207,12 +2606,17 @@
         });
 
         function closeLightbox() {
+            document.body.classList.remove('modal-open');
             if (typeof lightbox.close === 'function') {
                 lightbox.close();
             } else {
                 lightbox.removeAttribute('open');
             }
         }
+
+        lightbox.addEventListener('close', () => {
+            document.body.classList.remove('modal-open');
+        });
 
         closeBtn.addEventListener('click', closeLightbox);
         prevBtn.addEventListener('click', () => showPoster(currentPosterIndex - 1));
@@ -2259,6 +2663,60 @@
                 showPoster(currentPosterIndex + (dx < 0 ? 1 : -1));
             }
         }, { passive: true });
+
+        // ─── QUICK WHATSAPP BOOKING HELPER ───
+        (function initQuickBook() {
+            const form = document.getElementById('quickBookForm');
+            const dateInput = document.getElementById('qbDate');
+            if (dateInput) {
+                const now = new Date();
+                const yyyy = now.getFullYear();
+                const mm = String(now.getMonth() + 1).padStart(2, '0');
+                const dd = String(now.getDate()).padStart(2, '0');
+                dateInput.min = yyyy + '-' + mm + '-' + dd;
+            }
+            if (!form) return;
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                const service = document.getElementById('qbService').value;
+                const dateVal = document.getElementById('qbDate').value;
+                const timeVal = document.getElementById('qbTime').value;
+                const areaVal = document.getElementById('qbArea').value.trim();
+
+                const lines = [
+                    "Hi Manicure Home, I'd like to book:",
+                    '• Service: ' + service
+                ];
+                if (dateVal) lines.push('• Preferred Date: ' + dateVal);
+                if (timeVal) lines.push('• Time: ' + timeVal);
+                if (areaVal) lines.push('• Area/Postal Code: ' + areaVal);
+
+                const url = 'https://wa.me/6588497676?text=' + encodeURIComponent(lines.join('\n'));
+
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    event: 'whatsapp_click',
+                    page_path: window.location.pathname
+                });
+                trackEvent('generate_lead', {
+                    event_category: 'conversion',
+                    event_label: 'Quick Booking WhatsApp',
+                    value: 1,
+                    transport_type: 'beacon'
+                });
+                if (typeof gtag === 'function') {
+                    gtag('event', 'conversion', {
+                        send_to: 'AW-18492550691/ehVeCJuz45gdEKPc9_FE',
+                        transport_type: 'beacon'
+                    });
+                }
+
+                const win = window.open(url, '_blank', 'noopener,noreferrer');
+                if (!win || win.closed || typeof win.closed === 'undefined') {
+                    window.location.href = url;
+                }
+            });
+        })();
 
         // ─── EVENT TRACKING FOR LEADS (WHATSAPP & CALLS) ───
         document.querySelectorAll('.track-whatsapp').forEach(btn => {
