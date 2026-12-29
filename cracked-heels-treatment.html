@@ -3,6 +3,52 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
+    <!-- 0. CONSENT MODE V2 & GOOGLE ADS (AW-18492550691) — MUST RUN BEFORE GTM -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+
+      var consentCookieMatch = document.cookie.match(/(?:^|; )cookie_consent=([^;]+)/);
+      var savedConsent = consentCookieMatch ? decodeURIComponent(consentCookieMatch[1]) : null;
+
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'region': ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'],
+        'wait_for_update': 500
+      });
+
+      var defaultState = savedConsent === 'declined' ? 'denied' : 'granted';
+      gtag('consent', 'default', {
+        'ad_storage': defaultState,
+        'ad_user_data': defaultState,
+        'ad_personalization': defaultState,
+        'analytics_storage': defaultState
+      });
+
+      if (savedConsent === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    </script>
+    <!-- 1. GOOGLE TAG MANAGER (GTM-W2JRKKFK) -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-W2JRKKFK');</script>
+    <!-- 2. GOOGLE ADS TAG (AW-18492550691) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18492550691"></script>
+    <script>
+      gtag('js', new Date());
+      gtag('config', 'AW-18492550691');
+    </script>
     <meta name="theme-color" content="#ffffff" />
     <link rel="icon" type="image/png" sizes="512x512" href="https://manicurehome.com/favicon.png" />
     <link rel="icon" type="image/svg+xml" href="https://manicurehome.com/logo.svg" />
@@ -13,6 +59,19 @@
     <meta name="description" content="Effective cracked heels treatment in Singapore. Smooth dry, rough, and deeply cracked heels with our specialized mobile foot therapy.">
     <meta name="keywords" content="Cracked Heels Treatment Singapore, Dry Feet Cure, Mobile Foot Specialist, Foot Callus Removal">
     <link rel="canonical" href="https://manicurehome.com/cracked-heels-treatment" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Manicure Home" />
+    <meta property="og:url" content="https://manicurehome.com/cracked-heels-treatment" />
+    <meta property="og:title" content="Cracked Heels Treatment | Mobile Foot Care Singapore" />
+    <meta property="og:description" content="Effective cracked heels treatment in Singapore. Smooth dry, rough, and deeply cracked heels with our specialized mobile foot therapy." />
+    <meta property="og:image" content="https://manicurehome.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cracked Heels Treatment | Mobile Foot Care Singapore" />
+    <meta name="twitter:description" content="Effective cracked heels treatment in Singapore. Smooth dry, rough, and deeply cracked heels with our specialized mobile foot therapy." />
+    <meta name="twitter:image" content="https://manicurehome.com/og-image.jpg" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -28,6 +87,10 @@
     </script>
 </head>
 <body>
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W2JRKKFK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
     <div class="bg-image" aria-hidden="true"></div>
     <canvas id="sparkleCanvas" aria-hidden="true"></canvas>
 
@@ -66,7 +129,7 @@
 
     <footer class="site-footer">
         &copy; 2026 Manicure Home. All rights reserved.
-        <span class="footer-sub">Singapore Mobile Salon Services &middot; +65 88497676</span>
+        <span class="footer-sub">Singapore Mobile Salon Services &middot; +65 88497676 &middot; <a href="/privacy-policy">Privacy Policy</a></span>
     </footer>
 
     <a href="https://wa.me/6588497676?text=Hi,%20I%20would%20like%20to%20enquire%20about%20Cracked%20Heels%20Treatment." class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">

@@ -71,3 +71,38 @@
     }
     animate();
 })();
+
+(function initConversionTracking() {
+    function sendLeadConversion(eventName, label) {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+            event: eventName,
+            page_path: window.location.pathname
+        });
+        if (typeof gtag === 'function') {
+            gtag('event', 'generate_lead', {
+                event_category: 'conversion',
+                event_label: label,
+                page_path: window.location.pathname,
+                value: 1,
+                transport_type: 'beacon'
+            });
+            gtag('event', 'conversion', {
+                send_to: 'AW-18492550691/ehVeCJuz45gdEKPc9_FE',
+                transport_type: 'beacon'
+            });
+        }
+    }
+
+    document.querySelectorAll('a[href*="wa.me/"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            sendLeadConversion('whatsapp_click', 'WhatsApp Click');
+        });
+    });
+
+    document.querySelectorAll('a[href^="tel:"]').forEach(function (link) {
+        link.addEventListener('click', function () {
+            sendLeadConversion('phone_call_click', 'Phone Call Click');
+        });
+    });
+})();

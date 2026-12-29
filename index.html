@@ -5,35 +5,60 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
     
     <!-- ========================================== -->
-    <!-- 0. GOOGLE TAG MANAGER (GTM-W2JRKKFK) -->
+    <!-- 0. CONSENT MODE V2 & GOOGLE ADS (AW-18492550691) — MUST RUN BEFORE GTM -->
     <!-- ========================================== -->
-    <!-- Google Tag Manager -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+
+      // Check if visitor previously saved a cookie choice
+      var consentCookieMatch = document.cookie.match(/(?:^|; )cookie_consent=([^;]+)/);
+      var savedConsent = consentCookieMatch ? decodeURIComponent(consentCookieMatch[1]) : null;
+
+      // GDPR compliance: default denied in EEA & UK
+      gtag('consent', 'default', {
+        'ad_storage': 'denied',
+        'ad_user_data': 'denied',
+        'ad_personalization': 'denied',
+        'analytics_storage': 'denied',
+        'region': ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'],
+        'wait_for_update': 500
+      });
+
+      // Default granted in Singapore & other non-EEA regions unless visitor declined
+      var defaultState = savedConsent === 'declined' ? 'denied' : 'granted';
+      gtag('consent', 'default', {
+        'ad_storage': defaultState,
+        'ad_user_data': defaultState,
+        'ad_personalization': defaultState,
+        'analytics_storage': defaultState
+      });
+
+      if (savedConsent === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    </script>
+
+    <!-- ========================================== -->
+    <!-- 1. GOOGLE TAG MANAGER (GTM-W2JRKKFK) -->
+    <!-- ========================================== -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-W2JRKKFK');</script>
-    <!-- End Google Tag Manager -->
 
     <!-- ========================================== -->
-    <!-- 1. ANALYTICS TRACKING (GOOGLE ADS ONLY) WITH CONSENT MODE -->
+    <!-- 2. GOOGLE ADS TAG (AW-18492550691) -->
     <!-- ========================================== -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18492550691"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      
-      // Default consent to denied for GDPR/PDPA compliance
-      gtag('consent', 'default', {
-        'ad_storage': 'denied',
-        'ad_user_data': 'denied',
-        'ad_personalization': 'denied',
-        'analytics_storage': 'denied'
-      });
-
       gtag('js', new Date());
-      
-      // Configure Google Ads
       gtag('config', 'AW-18492550691');
     </script>
 
@@ -52,17 +77,22 @@
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Manicure Home">
     <meta property="og:url" content="https://manicurehome.com/">
     <meta property="og:title" content="Manicure Home | Mobile Manicure & Foot Care Singapore">
     <meta property="og:description" content="Professional mobile manicure, pedicure, and foot care services at your doorstep. Book today for elderly care, cracked heels, and ingrown toenail treatments.">
-    <meta property="og:image" content="https://manicurehome.com/backgound.jpeg">
+    <meta property="og:image" content="https://manicurehome.com/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:alt" content="Manicure Home — Mobile Manicure, Pedicure & Foot Care in Singapore">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://manicurehome.com/">
     <meta property="twitter:title" content="Manicure Home | Mobile Manicure & Foot Care Singapore">
     <meta property="twitter:description" content="Professional mobile manicure, pedicure, and foot care services at your doorstep. Book today for elderly care, cracked heels, and ingrown toenail treatments.">
-    <meta property="twitter:image" content="https://manicurehome.com/backgound.jpeg">
+    <meta property="twitter:image" content="https://manicurehome.com/og-image.jpg">
 
     <!-- ========================================== -->
     <!-- 4. FAVICON & APP ICONS -->
@@ -86,7 +116,8 @@
       "@context": "https://schema.org",
       "@type": ["HealthAndBeautyBusiness", "NailSalon"],
       "name": "Manicure Home",
-      "image": "https://manicurehome.com/backgound.jpeg",
+      "logo": "https://manicurehome.com/favicon.png",
+      "image": "https://manicurehome.com/og-image.jpg",
       "url": "https://manicurehome.com/",
       "telephone": "+6588497676",
       "priceRange": "$$",
@@ -1933,7 +1964,7 @@
     <!-- ─── FOOTER ─── -->
     <footer>
         &copy; 2026 Manicure Home. All rights reserved.<br />
-        <span style="font-size: 0.8rem; color: #777;">Singapore Mobile Salon Services</span>
+        <span style="font-size: 0.8rem; color: #777;">Singapore Mobile Salon Services &middot; <a href="/privacy-policy" style="color: #6a1b9a; text-decoration: underline;">Privacy Policy</a></span>
     </footer>
 
     <!-- ─── FLOATING WHATSAPP BUTTON ─── -->
@@ -1963,8 +1994,8 @@
     <!-- ─── COOKIE CONSENT BANNER ─── -->
     <div id="cookieBanner" class="cookie-banner">
         <p>
-            🍪 We use cookies to enhance your experience. By continuing, you agree to our
-            <a href="#" onclick="event.preventDefault(); alert('Privacy Policy: We use only essential cookies for site functionality.')">Privacy Policy</a>.
+            🍪 We use cookies to improve your browsing experience and measure booking inquiries. Read our
+            <a href="/privacy-policy">Privacy Policy</a>.
         </p>
         <div class="cookie-actions">
             <button class="cookie-btn cookie-btn-decline" onclick="declineCookies()">Decline</button>
@@ -2011,8 +2042,16 @@
             setCookie('cookie_consent', 'declined', 30);
             document.getElementById('cookieBanner').classList.add('hidden');
             updateWhatsAppPosition();
-            
-            // Google Ads Consent Mode remains denied (default state)
+
+            // Revoke Google Ads / Analytics Consent Mode immediately
+            if (typeof gtag === 'function') {
+                gtag('consent', 'update', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied'
+                });
+            }
         }
 
         (function initCookieBanner() {
@@ -2224,14 +2263,23 @@
         // ─── EVENT TRACKING FOR LEADS (WHATSAPP & CALLS) ───
         document.querySelectorAll('.track-whatsapp').forEach(btn => {
             btn.addEventListener('click', function() {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'whatsapp_click',
+                    'page_path': window.location.pathname
+                });
                 trackEvent('generate_lead', {
                     'event_category': 'conversion',
                     'event_label': 'WhatsApp Click',
-                    'value': 1
+                    'value': 1,
+                    'transport_type': 'beacon'
                 });
                 // Fire Google Ads Conversion
                 if (typeof gtag === 'function') {
-                    gtag('event', 'conversion', {'send_to': 'AW-18492550691/ehVeCJuz45gdEKPc9_FE'});
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-18492550691/ehVeCJuz45gdEKPc9_FE',
+                        'transport_type': 'beacon'
+                    });
                 }
             });
         });
@@ -2239,13 +2287,22 @@
         // Track phone call clicks
         document.querySelectorAll('.track-call').forEach(link => {
             link.addEventListener('click', function() {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({
+                    'event': 'phone_call_click',
+                    'page_path': window.location.pathname
+                });
                 trackEvent('generate_lead', {
                     'event_category': 'conversion',
                     'event_label': 'Phone Call Click',
-                    'value': 1
+                    'value': 1,
+                    'transport_type': 'beacon'
                 });
                 if (typeof gtag === 'function') {
-                    gtag('event', 'conversion', {'send_to': 'AW-18492550691/ehVeCJuz45gdEKPc9_FE'});
+                    gtag('event', 'conversion', {
+                        'send_to': 'AW-18492550691/ehVeCJuz45gdEKPc9_FE',
+                        'transport_type': 'beacon'
+                    });
                 }
             });
         });

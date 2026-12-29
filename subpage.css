@@ -356,6 +356,12 @@ footer.site-footer .footer-sub {
     margin-block-start: 4px;
 }
 
+footer.site-footer a {
+    color: #6a1b9a;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 /* ─── FLOATING WHATSAPP BUTTON (matches index.html) ─── */
 .whatsapp-float {
     position: fixed;
