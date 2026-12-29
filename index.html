@@ -532,6 +532,61 @@
             line-height: 1.6;
         }
 
+        /* ─── GOOGLE REVIEW CTA ─── */
+        .review-card {
+            max-inline-size: 1220px;
+            margin: 36px auto 0;
+            padding: 32px 24px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            border: 1px solid rgba(106, 27, 154, 0.12);
+            box-shadow: 0 10px 32px rgba(106, 27, 154, 0.06);
+            text-align: center;
+        }
+        .review-stars {
+            font-size: 1.55rem;
+            letter-spacing: 4px;
+            color: #f4b400;
+            margin-bottom: 6px;
+        }
+        .review-card h2 {
+            font-size: 1.85rem;
+            color: #6a1b9a;
+            margin-bottom: 8px;
+        }
+        .review-card p {
+            font-size: 0.95rem;
+            color: #555;
+            max-width: 520px;
+            margin: 0 auto 20px;
+        }
+        .google-review-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #2c1a36;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1.5px solid rgba(106, 27, 154, 0.18);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .google-review-btn:hover {
+            transform: translateY(-2px);
+            border-color: #4285F4;
+            box-shadow: 0 10px 24px rgba(66, 133, 244, 0.18);
+        }
+        .google-review-btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
         /* ─── COLLAPSIBLE SEO GUIDES ─── */
         .seo-accordion {
             max-inline-size: 1220px;
@@ -1720,6 +1775,13 @@
             </div>
         </section>
 
+        <!-- ─── GOOGLE REVIEW ─── -->
+        <section class="review-card" aria-labelledby="review-title">
+            <div class="review-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <h2 id="review-title">Loved Your Session?</h2>
+            <p>Your feedback helps other families in Singapore discover gentle, reliable in-home nail &amp; foot care.</p>
+            <a href="https://g.page/r/CV6yKW7Oaf33EAI/review" target="_blank" rel="noopener noreferrer" class="google-review-btn track-review"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg><span>Leave a Google Review</span></a>
+        </section>
         <!-- ─── SEO OPTIMIZATION: Internal Links for Keyword Crawling ─── -->
         <details class="seo-accordion">
             <summary>Browse All Services &amp; Treatment Guides</summary>
@@ -1821,6 +1883,10 @@
                     </svg>
                 </a>
 
+            </div>
+
+            <div style="margin-top: 26px;">
+                <a href="https://g.page/r/CV6yKW7Oaf33EAI/review" target="_blank" rel="noopener noreferrer" class="google-review-btn track-review"><svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg><span>Leave a Google Review</span></a>
             </div>
         </div>
     </div>
@@ -2145,6 +2211,16 @@
             });
         });
 
+
+        // Track Google Review clicks
+        document.querySelectorAll('.track-review').forEach(link => {
+            link.addEventListener('click', function() {
+                trackEvent('review_click', {
+                    'event_category': 'engagement',
+                    'event_label': 'Google Review Click'
+                });
+            });
+        });
     </script>
 </body>
 </html>
