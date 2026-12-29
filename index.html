@@ -37,10 +37,6 @@
       gtag('config', 'AW-18492550691');
     </script>
 
-    <!-- Event snippet for Contact conversion page -->
-    <script>
-      gtag('event', 'conversion', {'send_to': 'AW-18492550691/ehVeCJuz45gdEKPc9_FE'});
-    </script>
 
     <!-- ========================================== -->
     <!-- 2. CORE HTML META TAGS & CANONICAL -->
@@ -162,7 +158,7 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: rgba(255, 209, 220, 0.12);
+            background: linear-gradient(180deg, #fffaf7 0%, #fdf1f4 45%, #f7eff7 100%);
             min-height: 100vh;
             color: #1a1a1a;
             line-height: 1.6;
@@ -182,20 +178,9 @@
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
-            opacity: 0.35;
+            opacity: 0.12;
             z-index: 0;
             pointer-events: none;
-        }
-
-        /* ─── SPARKLE CANVAS ─── */
-        #sparkleCanvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
         }
 
         /* ─── TYPOGRAPHY ─── */
@@ -265,6 +250,38 @@
         .nav-links li:active {
             transform: scale(0.95);
         }
+        .nav-links li.nav-wa a {
+            background: #25D366;
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+        .nav-links li.nav-wa {
+            padding: 0;
+            background: none;
+            box-shadow: none;
+        }
+        .nav-links li.nav-wa:hover {
+            background: none;
+            box-shadow: none;
+        }
+        .nav-links li.nav-wa a:hover {
+            background: #128C7E;
+            color: #fff;
+        }
+        .nav-wa svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        a.logo {
+            text-decoration: none;
+        }
 
         /* ─── TAB CONTENT ─── */
         .tab-content {
@@ -315,7 +332,311 @@
             border-radius: 20px;
             backdrop-filter: blur(2px);
             -webkit-backdrop-filter: blur(2px);
-            border: 1px solid rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+        }
+        .hero-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-top: 24px;
+        }
+        .wa-primary-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: #25D366;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.38);
+            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .wa-primary-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(18, 140, 126, 0.42);
+        }
+        .wa-primary-btn:active {
+            transform: scale(0.97);
+        }
+        .wa-primary-btn svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        .hero-call-link {
+            font-size: 0.9rem;
+            color: #5a4268;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .hero-call-link span {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            color: #6a1b9a;
+            font-weight: 600;
+        }
+        .trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 10px;
+            margin: 22px auto 0;
+            max-width: 780px;
+        }
+        .trust-pill {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: #4a235a;
+            background: rgba(255, 255, 255, 0.86);
+            border: 1px solid rgba(106, 27, 154, 0.12);
+            padding: 6px 14px;
+            border-radius: 999px;
+            box-shadow: 0 2px 10px rgba(106, 27, 154, 0.05);
+        }
+
+        /* ─── POSTER FILTER PILLS ─── */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: -18px auto 22px;
+            max-width: 900px;
+        }
+        .filter-pill {
+            appearance: none;
+            -webkit-appearance: none;
+            border: 1px solid rgba(106, 27, 154, 0.18);
+            background: rgba(255, 255, 255, 0.88);
+            color: #4a235a;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            touch-action: manipulation;
+        }
+        .filter-pill:hover {
+            border-color: #ff4081;
+            color: #6a1b9a;
+        }
+        .filter-pill[aria-pressed="true"] {
+            background: linear-gradient(135deg, #6a1b9a 0%, #ff4081 100%);
+            border-color: transparent;
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(255, 64, 129, 0.28);
+        }
+
+        /* ─── HOW IT WORKS & FAQ ─── */
+        .info-panel {
+            max-inline-size: 1220px;
+            margin: 36px auto 0;
+            padding: 32px 24px;
+            background: rgba(255, 255, 255, 0.86);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 32px rgba(106, 27, 154, 0.06);
+        }
+        .info-panel .section-title {
+            margin-top: 0;
+            margin-bottom: 24px;
+            font-size: 2rem;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .step-card {
+            background: #fff9fb;
+            border: 1px solid rgba(106, 27, 154, 0.1);
+            border-radius: 18px;
+            padding: 20px 18px;
+            text-align: center;
+        }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6a1b9a 0%, #ff4081 100%);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+        .step-card h3 {
+            font-size: 1.05rem;
+            color: #2c1a36;
+            margin-bottom: 6px;
+        }
+        .step-card p {
+            font-size: 0.88rem;
+            color: #555;
+            line-height: 1.5;
+        }
+        .faq-list {
+            display: grid;
+            gap: 10px;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            background: #fff9fb;
+            border: 1px solid rgba(106, 27, 154, 0.12);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .faq-item summary {
+            cursor: pointer;
+            padding: 14px 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #2c1a36;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .faq-item summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.25rem;
+            color: #6a1b9a;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        .faq-item[open] summary::after {
+            content: '−';
+        }
+        .faq-item p {
+            padding: 0 18px 16px;
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* ─── COLLAPSIBLE SEO GUIDES ─── */
+        .seo-accordion {
+            max-inline-size: 1220px;
+            margin: 32px auto 0;
+            background: rgba(255, 255, 255, 0.78);
+            border-radius: 20px;
+            border: 1px solid rgba(106, 27, 154, 0.1);
+            box-shadow: 0 6px 24px rgba(106, 27, 154, 0.04);
+            overflow: hidden;
+        }
+        .seo-accordion summary {
+            cursor: pointer;
+            padding: 16px 22px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #6a1b9a;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .seo-accordion summary::-webkit-details-marker {
+            display: none;
+        }
+        .seo-accordion summary::after {
+            content: '+';
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        .seo-accordion[open] summary::after {
+            content: '−';
+        }
+        .seo-accordion-body {
+            padding: 4px 22px 24px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+            text-align: left;
+            border-top: 1px solid rgba(106, 27, 154, 0.08);
+        }
+        .seo-accordion-body h3 {
+            color: #6a1b9a;
+            font-size: 1.05rem;
+            margin: 14px 0 10px;
+        }
+        .seo-pill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .seo-pill-list a {
+            display: inline-block;
+            font-size: 0.8rem;
+            color: #4a235a;
+            background: rgba(106, 27, 154, 0.06);
+            padding: 5px 11px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+        .seo-pill-list a:hover {
+            background: #6a1b9a;
+            color: #fff;
+        }
+
+        /* ─── LIGHTBOX BOOK FOOTER ─── */
+        .lightbox-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 560px;
+            text-align: center;
+        }
+        .lightbox-book-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 22px;
+            border-radius: 999px;
+            background: #25D366;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .lightbox-book-btn:hover {
+            background: #128C7E;
+            transform: translateY(-1px);
+        }
+        .lightbox-book-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
         }
 
         /* ─── SECTION TITLES ─── */
@@ -669,17 +990,20 @@
             font-weight: 500;
         }
         .contact-number {
-            font-size: 2.2rem;
+            font-size: 1.55rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #6a1b9a 0%, #ff4081 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 30px;
-            display: block;
+            color: #6a1b9a;
+            text-decoration: none;
+            margin: 6px 0 18px;
+            display: inline-block;
             font-family: 'Playfair Display', serif;
-            transition: transform 0.3s;
-            cursor: pointer;
+            transition: transform 0.25s ease, color 0.25s ease;
+            border-bottom: 1px dashed rgba(106, 27, 154, 0.35);
+        }
+        .contact-secondary-label {
+            font-size: 0.85rem;
+            color: #666;
+            margin: 22px 0 0;
         }
         .contact-number:hover {
             transform: scale(1.04);
@@ -787,35 +1111,35 @@
         /* ─── FLOATING WHATSAPP BUTTON ─── */
         .whatsapp-float {
             position: fixed;
-            width: 90px; 
-            height: 90px;
-            bottom: 30px;
-            right: 30px;
+            width: 60px;
+            height: 60px;
+            bottom: 24px;
+            right: 24px;
             background: #25D366;
             color: #FFF;
             border-radius: 50%;
             text-align: center;
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
             z-index: 9999;
             display: flex;
             align-items: center;
             justify-content: center;
             transition: bottom 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
             text-decoration: none;
-            animation: pulse-green 2.5s infinite;
+            animation: pulse-green 2.8s infinite;
         }
         .whatsapp-float:hover {
             background: #128C7E;
-            transform: scale(1.05) translateY(-5px);
-            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.7);
+            transform: scale(1.06) translateY(-3px);
+            box-shadow: 0 10px 26px rgba(37, 211, 102, 0.6);
             color: #FFF;
         }
         .whatsapp-float:active {
             transform: scale(0.95);
         }
         .whatsapp-float svg {
-            width: 50px;
-            height: 50px;
+            width: 32px;
+            height: 32px;
             fill: currentColor;
         }
         @keyframes pulse-green {
@@ -984,27 +1308,65 @@
                 font-size: 0.85rem;
             }
             nav {
-                padding: 12px 16px;
+                padding: 10px 12px;
                 flex-direction: column;
                 align-items: center;
+                gap: 6px;
             }
             .logo {
-                font-size: 1.9rem;
-                margin-bottom: 4px;
+                font-size: 1.65rem;
+                line-height: 1.1;
             }
             .nav-links {
-                gap: 8px;
-                justify-content: center;
+                gap: 6px;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                max-width: 100%;
+                padding-bottom: 2px;
+                scrollbar-width: none;
+            }
+            .nav-links::-webkit-scrollbar {
+                display: none;
             }
             .nav-links li {
-                font-size: 0.8rem;
-                padding: 5px 12px;
+                font-size: 0.74rem;
+                padding: 5px 11px;
+                white-space: nowrap;
+                flex-shrink: 0;
             }
             .tab-content {
-                padding: 145px 8px 40px;
+                padding: 108px 8px 40px;
             }
             .hero {
-                padding: 30px 12px 30px;
+                padding: 18px 8px 20px;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+            .info-panel {
+                padding: 24px 16px;
+                border-radius: 18px;
+            }
+            .info-panel .section-title {
+                font-size: 1.6rem;
+            }
+            .filter-bar {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                padding: 2px 2px 6px;
+                margin-bottom: 14px;
+                scrollbar-width: none;
+            }
+            .filter-bar::-webkit-scrollbar {
+                display: none;
+            }
+            .filter-pill {
+                font-size: 0.8rem;
+                padding: 7px 14px;
+                flex-shrink: 0;
             }
             .hero h1 {
                 font-size: 2.2rem;
@@ -1039,6 +1401,10 @@
                 width: 24px;
                 height: 24px;
             }
+            .social-links a.lemon8 svg {
+                width: 38px;
+                height: 38px;
+            }
             .cookie-banner {
                 padding: 14px 16px;
                 flex-direction: column;
@@ -1054,19 +1420,20 @@
                 font-size: 0.8rem;
             }
             .whatsapp-float {
-                width: 80px;
-                height: 80px;
-                bottom: 20px;
-                right: 20px;
+                width: 56px;
+                height: 56px;
+                bottom: 18px;
+                right: 16px;
             }
             .whatsapp-float svg {
-                width: 45px;
-                height: 45px;
+                width: 30px;
+                height: 30px;
             }
             .lightbox-close {
-                top: 15px;
-                right: 20px;
-                font-size: 35px;
+                font-size: 28px;
+            }
+            .lightbox-content {
+                max-block-size: calc(100dvh - 190px);
             }
         }
 
@@ -1102,6 +1469,10 @@
                 width: 20px;
                 height: 20px;
             }
+            .social-links a.lemon8 svg {
+                width: 32px;
+                height: 32px;
+            }
         }
 
         /* ─── UTILITY ─── */
@@ -1132,33 +1503,49 @@
     <!-- ─── BACKGROUND ─── -->
     <div class="bg-image"></div>
 
-    <!-- ─── SPARKLE CANVAS ─── -->
-    <canvas id="sparkleCanvas"></canvas>
-
     <!-- ─── NAV ─── -->
     <nav>
-        <div class="logo">Manicure Home</div>
+        <a href="/" class="logo" onclick="openTab('homeTab', document.querySelector('.nav-links li')); return false;">Manicure Home</a>
         <ul class="nav-links">
             <li class="active"><a href="/" onclick="openTab('homeTab', this.parentElement); return false;">Home</a></li>
             <li><a href="/mobile-manicure">Mobile Manicure</a></li>
-            <li><a href="/ingrown-nail-home-service">Ingrown Nail Home Service</a></li>
+            <li><a href="/ingrown-nail-home-service">Ingrown Nail Care</a></li>
             <li onclick="openTab('contactTab', this)">Contact</li>
+            <li class="nav-wa"><a href="https://wa.me/6588497676?text=Hi%20Manicure%20Home%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="track-whatsapp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>WhatsApp</span></a></li>
         </ul>
     </nav>
 
     <!-- ─── HOME TAB ─── -->
     <div id="homeTab" class="tab-content" style="display: block;">
         <div class="hero">
-            <h1>Luxury In-Home Services</h1>
-            <p>Manicure Home provides professional mobile hair and nail services across Singapore, bringing haircuts, styling, colouring, treatments, manicures, and pedicures directly to your home for clean, convenient, and reliable salon care for all ages.</p>
+            <h1>Luxury In-Home Nail &amp; Foot Care</h1>
+            <p>Manicure Home brings professional mobile manicures, pedicures, foot care treatments, and gentle elderly &amp; bedside nail care straight to your home or hospital anywhere in Singapore.</p>
+            <div class="hero-actions">
+                <a href="https://wa.me/6588497676?text=Hi%20Manicure%20Home%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="wa-primary-btn track-whatsapp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>Book on WhatsApp</span></a>
+                <a href="tel:+6588497676" class="hero-call-link track-call">Or call <span>+65 88497676</span> (9 AM – 8 PM daily)</a>
+            </div>
+            <div class="trust-row">
+                <span class="trust-pill">Islandwide Singapore</span>
+                <span class="trust-pill">9 AM – 8 PM Daily</span>
+                <span class="trust-pill">Sanitised Tools</span>
+                <span class="trust-pill">Elderly &amp; Hospital Friendly</span>
+            </div>
         </div>
 
         <h2 class="section-title">Our Service Posters</h2>
-        <p class="section-subtitle-center">Tap any poster to enlarge and browse the full price list.</p>
+        <p class="section-subtitle-center">Tap any poster to enlarge or book directly on WhatsApp.</p>
+
+        <div class="filter-bar" role="group" aria-label="Filter service posters">
+            <button type="button" class="filter-pill" data-filter="all" aria-pressed="true">All (14)</button>
+            <button type="button" class="filter-pill" data-filter="classic" aria-pressed="false">Classic</button>
+            <button type="button" class="filter-pill" data-filter="gelish" aria-pressed="false">Gelish &amp; Extensions</button>
+            <button type="button" class="filter-pill" data-filter="footcare" aria-pressed="false">Foot Care</button>
+            <button type="button" class="filter-pill" data-filter="care" aria-pressed="false">Men, Elderly &amp; Hospital</button>
+        </div>
         
         <div class="poster-gallery-panel">
             <div class="poster-grid">
-                <button type="button" class="poster-card" aria-label="View poster: Classic Manicure $98">
+                <button type="button" class="poster-card" data-category="classic" aria-label="View poster: Classic Manicure $98">
                     <div class="poster-media">
                         <img src="poster-classic-manicure-98.jpg" alt="Classic Manicure $98" width="864" height="1152" fetchpriority="high" decoding="async" />
                     </div>
@@ -1167,7 +1554,7 @@
                         <span class="poster-price">$98</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Classic Pedicure $110">
+                <button type="button" class="poster-card" data-category="classic" aria-label="View poster: Classic Pedicure $110">
                     <div class="poster-media">
                         <img src="poster-classic-pedicure-110.jpg" alt="Classic Pedicure $110" width="864" height="1152" decoding="async" />
                     </div>
@@ -1176,7 +1563,7 @@
                         <span class="poster-price">$110</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Gelish Manicure $110">
+                <button type="button" class="poster-card" data-category="gelish" aria-label="View poster: Gelish Manicure $110">
                     <div class="poster-media">
                         <img src="poster-gelish-manicure-110.jpg" alt="Gelish Manicure $110" width="864" height="1152" decoding="async" />
                     </div>
@@ -1185,7 +1572,7 @@
                         <span class="poster-price">$110</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Gelish Pedicure $120">
+                <button type="button" class="poster-card" data-category="gelish" aria-label="View poster: Gelish Pedicure $120">
                     <div class="poster-media">
                         <img src="poster-gelish-pedicure-120.jpg" alt="Gelish Pedicure $120" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1194,7 +1581,7 @@
                         <span class="poster-price">$120</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Gelish Manicure &amp; Pedicure Cat Eye Combo $168">
+                <button type="button" class="poster-card" data-category="gelish" aria-label="View poster: Gelish Manicure &amp; Pedicure Cat Eye Combo $168">
                     <div class="poster-media">
                         <img src="poster-gelish-manicure-pedicure-cat-eye-168.jpg" alt="Gelish Manicure &amp; Gelish Pedicure Special Combo $168 - Cat Eye Nails Design" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1203,7 +1590,7 @@
                         <span class="poster-price">$168</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Nail Extensions Before and After $175">
+                <button type="button" class="poster-card" data-category="gelish" aria-label="View poster: Nail Extensions Before and After $175">
                     <div class="poster-media">
                         <img src="poster-nail-extensions-175.jpg" alt="Nail Extensions Before and After $175" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1212,7 +1599,7 @@
                         <span class="poster-price">$175</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure with Cracked Heels Removal Treatment $139">
+                <button type="button" class="poster-card" data-category="footcare" aria-label="View poster: Mobile Home Service Pedicure with Cracked Heels Removal Treatment $139">
                     <div class="poster-media">
                         <img src="poster-cracked-heels-removal-139.jpg" alt="Mobile Home Service Pedicure with Cracked Heels Removal Treatment - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1221,7 +1608,7 @@
                         <span class="poster-price">$139</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure Ingrown Nail Removal $139">
+                <button type="button" class="poster-card" data-category="footcare" aria-label="View poster: Mobile Home Service Pedicure Ingrown Nail Removal $139">
                     <div class="poster-media">
                         <img src="poster-ingrown-nail-remove-139.jpg" alt="Mobile Home Service Pedicure Ingrown Nail Remove - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1230,7 +1617,7 @@
                         <span class="poster-price">$139</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Mobile Home Service Pedicure with Callus Removal Treatment $139">
+                <button type="button" class="poster-card" data-category="footcare" aria-label="View poster: Mobile Home Service Pedicure with Callus Removal Treatment $139">
                     <div class="poster-media">
                         <img src="poster-callus-removal-139.jpg" alt="Mobile Home Service Pedicure with Remove Callus Treatment - Elderly Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1239,7 +1626,7 @@
                         <span class="poster-price">$139</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Classic Manicure &amp; Classic Pedicure Combo $139">
+                <button type="button" class="poster-card" data-category="classic" aria-label="View poster: Classic Manicure &amp; Classic Pedicure Combo $139">
                     <div class="poster-media poster-media--tall">
                         <img src="poster-classic-manicure-pedicure-139.jpg" alt="Classic Manicure &amp; Classic Pedicure Combo $139" width="768" height="1307" loading="lazy" decoding="async" />
                     </div>
@@ -1248,7 +1635,7 @@
                         <span class="poster-price">$139</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Gelish Manicure &amp; Gelish Pedicure Combo $168">
+                <button type="button" class="poster-card" data-category="gelish" aria-label="View poster: Gelish Manicure &amp; Gelish Pedicure Combo $168">
                     <div class="poster-media poster-media--tall">
                         <img src="poster-gelish-manicure-pedicure-168.jpg" alt="Gelish Manicure &amp; Gelish Pedicure Combo $168" width="768" height="1308" loading="lazy" decoding="async" />
                     </div>
@@ -1257,7 +1644,7 @@
                         <span class="poster-price">$168</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Female &amp; Male Elderly Manicure Pedicure Combo $139">
+                <button type="button" class="poster-card" data-category="care" aria-label="View poster: Female &amp; Male Elderly Manicure Pedicure Combo $139">
                     <div class="poster-media poster-media--tall">
                         <img src="poster-elderly-manicure-pedicure-139.jpg" alt="Female &amp; Male Elderly Manicure Pedicure Combo $139" width="768" height="1307" loading="lazy" decoding="async" />
                     </div>
@@ -1268,7 +1655,7 @@
                 </button>
             </div>
             <div class="poster-grid poster-grid--bottom-two">
-                <button type="button" class="poster-card" aria-label="View poster: Men Classic Manicure &amp; Pedicure Combo $139">
+                <button type="button" class="poster-card" data-category="care" aria-label="View poster: Men Classic Manicure &amp; Pedicure Combo $139">
                     <div class="poster-media">
                         <img src="poster-men-classic-manicure-pedicure-139.jpg" alt="Men Classic Manicure &amp; Men Classic Pedicure Combo $139" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1277,7 +1664,7 @@
                         <span class="poster-price">$139</span>
                     </div>
                 </button>
-                <button type="button" class="poster-card" aria-label="View poster: Hospital Manicure, Pedicure / Bed Patient Medicare Pedicure $169">
+                <button type="button" class="poster-card" data-category="care" aria-label="View poster: Hospital Manicure, Pedicure / Bed Patient Medicare Pedicure $169">
                     <div class="poster-media">
                         <img src="poster-hospital-bed-patient-pedicure-169.jpg" alt="Hospital Manicure, Pedicure / Bed Patient Medicare Pedicure $169" width="864" height="1152" loading="lazy" decoding="async" />
                     </div>
@@ -1288,66 +1675,113 @@
                 </button>
             </div>
         </div>
-        <!-- ─── SEO OPTIMIZATION: Internal Links for Keyword Crawling ─── -->
-        <section class="seo-services" style="margin-top: 60px; padding: 40px; background: rgba(255,255,255,0.75); border-radius: 25px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.5); box-shadow: 0 10px 40px rgba(106, 27, 154, 0.05);">
-            <h2 class="section-title" style="margin-top: 0;">Our Specialised At-Home Services in Singapore</h2>
-            <p class="section-subtitle-center">Experience Singapore's finest nail care directly at your doorstep.</p>
-            
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px; text-align: left;">
-                <div>
-                    <h3 style="color: #6a1b9a; margin-bottom: 20px; font-size: 1.5rem;">Foot Specialist & Treatments</h3>
-                    <ul style="list-style: none; padding-left: 0; line-height: 2.2; color: #333;">
-                        <li>✔️ <a href="/ingrown-toenail-fingernail-removal-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail and Fingernail Removal in Singapore</a></li>
-                        <li>✔️ <a href="/ingrown-toenail-specialist-sg" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Treatment Plans - Foot Specialist Singapore</a></li>
-                        <li>✔️ <a href="/specialised-treatment-plans-foot-specialist" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Treatment Plans - Foot Specialist</a></li>
-                        <li>✔️ <a href="/common-toe-ingrown-nails-get-rid-of-ingrown-nails" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Common Toe Ingrown Nails - Get Rid of Ingrown Nails</a></li>
-                        <li>✔️ <a href="/ingrown-toenail-pain-relief" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail - Quick & Effective Pain Relief</a></li>
-                        <li>✔️ <a href="/ingrown-toenail-removal" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Service</a></li>
-                        <li>✔️ <a href="/ingrown-toenail-removal-treatment-in-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Treatment in Singapore</a></li>
-                        <li>✔️ <a href="/ingrown-toenail-removal-treatment-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Removal Treatment Singapore</a></li>
-                        <li>✔️ <a href="/ingrown-toenail-experience" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Ingrown Toenail Care Experience</a></li>
-                        <li>✔️ <a href="/cracked-heels-treatment" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Cracked Heels Treatment</a></li>
-                        <li>✔️ <a href="/cracked-heels-chinese" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Cracked Heels Treatment (足跟皲裂)</a></li>
-                        <li>✔️ <a href="/callus-nail-fungus-treatment" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Callus & Nail Fungus Treatment</a></li>
-                    </ul>
+        <!-- ─── HOW IT WORKS ─── -->
+        <section class="info-panel" aria-labelledby="how-title">
+            <h2 id="how-title" class="section-title">How Booking Works</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">1</span>
+                    <h3>Message Us on WhatsApp</h3>
+                    <p>Send us your preferred service, date, time, and postal code — replying daily from 9 AM to 8 PM.</p>
                 </div>
-                <div>
-                    <h3 style="color: #6a1b9a; margin-bottom: 20px; font-size: 1.5rem;">Mobile Mani-Pedi & Home Visit Services</h3>
-                    <ul style="list-style: none; padding-left: 0; line-height: 2.2; color: #333;">
-                        <li>✔️ <a href="/in-home-manicure-pedicure" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">In-Home Manicure and Pedicure Service</a></li>
-                        <li>✔️ <a href="/in-home-manicure-pedicure-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">In-Home Manicure and Pedicure Singapore</a></li>
-                        <li>✔️ <a href="/manicure-mobile" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Mobile Manicure Singapore Services</a></li>
-                        <li>✔️ <a href="/manicure-doorstep-home-manicure-pedicure" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure Doorstep Home Manicure and Pedicure</a></li>
-                        <li>✔️ <a href="/manicure-doorstep-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure Doorstep Singapore Services</a></li>
-                        <li>✔️ <a href="/manicure-housecall-home-visit-nails-services" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Manicure HouseCall: House Call / Home Visit Nails Services</a></li>
-                        <li>✔️ <a href="/top-mani-pedi-at-home-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Top Mani-Pedi At Home Services in Singapore</a></li>
-                        <li>✔️ <a href="/elderly-manicure-pedicure-in-home" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Elderly Manicure and Pedicure In Home</a></li>
-                        <li>✔️ <a href="/elderly-manicure-and-pedicure-in-home" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Specialised Elderly Manicure and Pedicure Care</a></li>
-                    </ul>
+                <div class="step-card">
+                    <span class="step-num">2</span>
+                    <h3>Quick Confirmation</h3>
+                    <p>We confirm availability and total price right on WhatsApp before your appointment.</p>
                 </div>
-                <div>
-                    <h3 style="color: #6a1b9a; margin-bottom: 20px; font-size: 1.5rem;">Nail Extensions & Luxury Care</h3>
-                    <ul style="list-style: none; padding-left: 0; line-height: 2.2; color: #333;">
-                        <li>✔️ <a href="/gelish-manicure-nail-extensions" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Gelish Manicure & Nail Extensions</a></li>
-                        <li>✔️ <a href="/best-nail-extensions-near-me-singapore" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Best Nail Extensions Near Me in Singapore</a></li>
-                        <li>✔️ <a href="/pamper-yourself-home-manicure-pedicure-service" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Pamper Yourself at Home with Manicure and Pedicure Service</a></li>
-                        <li>✔️ <a href="/pamper-yourself-home-manicure-pedicure" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Pamper Yourself Home Manicure and Pedicure</a></li>
-                        <li>✔️ <a href="/home-manicure-pedicure-singapores-finest-nail-care" style="color: #6a1b9a; font-weight: 600; text-decoration: underline;">Home Manicure and Pedicure | Singapore's Finest Nail Care</a></li>
-                    </ul>
+                <div class="step-card">
+                    <span class="step-num">3</span>
+                    <h3>Relax at Home</h3>
+                    <p>Sanitised tools, polish selection, and salon-quality care brought straight to your doorstep.</p>
                 </div>
             </div>
         </section>
-    </div>
 
+        <!-- ─── FAQ ─── -->
+        <section class="info-panel" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="section-title">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary>What is the fastest way to book an appointment?</summary>
+                    <p>WhatsApp is the quickest way to reach us — just tap any Book on WhatsApp button to send your preferred service and timing.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Where in Singapore do you provide home visits?</summary>
+                    <p>We travel islandwide across Singapore, including HDBs, condos, landed homes, hospitals, and bedside patient care.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>Do you bring sterilised tools and nail colours?</summary>
+                    <p>Yes — our technician brings sanitised equipment, care products, and a full polish selection directly to you.</p>
+                </details>
+                <details class="faq-item">
+                    <summary>How do I confirm transport or package pricing?</summary>
+                    <p>Message us on WhatsApp with your postal code and chosen service(s) for a clear quote with no surprises.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ─── SEO OPTIMIZATION: Internal Links for Keyword Crawling ─── -->
+        <details class="seo-accordion">
+            <summary>Browse All Services &amp; Treatment Guides</summary>
+            <div class="seo-accordion-body">
+                <div>
+                    <h3>Foot Specialist &amp; Treatments</h3>
+                    <ul class="seo-pill-list">
+                        <li><a href="/ingrown-toenail-fingernail-removal-singapore">Ingrown Toenail &amp; Fingernail Removal SG</a></li>
+                        <li><a href="/ingrown-toenail-specialist-sg">Foot Specialist Singapore</a></li>
+                        <li><a href="/specialised-treatment-plans-foot-specialist">Specialised Foot Treatment Plans</a></li>
+                        <li><a href="/common-toe-ingrown-nails-get-rid-of-ingrown-nails">Common Toe Ingrown Nails</a></li>
+                        <li><a href="/ingrown-toenail-pain-relief">Ingrown Toenail Pain Relief</a></li>
+                        <li><a href="/ingrown-toenail-removal">Ingrown Toenail Removal</a></li>
+                        <li><a href="/ingrown-toenail-removal-treatment-in-singapore">Ingrown Removal Treatment in SG</a></li>
+                        <li><a href="/ingrown-toenail-removal-treatment-singapore">Ingrown Removal Treatment SG</a></li>
+                        <li><a href="/ingrown-toenail-experience">Ingrown Toenail Care Experience</a></li>
+                        <li><a href="/cracked-heels-treatment">Cracked Heels Treatment</a></li>
+                        <li><a href="/cracked-heels-chinese">Cracked Heels (足跟皲裂)</a></li>
+                        <li><a href="/callus-nail-fungus-treatment">Callus &amp; Nail Fungus Treatment</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Mobile Mani-Pedi &amp; Home Visits</h3>
+                    <ul class="seo-pill-list">
+                        <li><a href="/in-home-manicure-pedicure">In-Home Manicure &amp; Pedicure</a></li>
+                        <li><a href="/in-home-manicure-pedicure-singapore">In-Home Mani-Pedi Singapore</a></li>
+                        <li><a href="/manicure-mobile">Mobile Manicure Singapore</a></li>
+                        <li><a href="/manicure-doorstep-home-manicure-pedicure">Doorstep Mani &amp; Pedi</a></li>
+                        <li><a href="/manicure-doorstep-singapore">Manicure Doorstep SG</a></li>
+                        <li><a href="/manicure-housecall-home-visit-nails-services">House Call Nail Services</a></li>
+                        <li><a href="/top-mani-pedi-at-home-singapore">Top Mani-Pedi At Home SG</a></li>
+                        <li><a href="/elderly-manicure-pedicure-in-home">Elderly Mani &amp; Pedi In Home</a></li>
+                        <li><a href="/elderly-manicure-and-pedicure-in-home">Specialised Elderly Care</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Nail Extensions &amp; Luxury Care</h3>
+                    <ul class="seo-pill-list">
+                        <li><a href="/gelish-manicure-nail-extensions">Gelish &amp; Nail Extensions</a></li>
+                        <li><a href="/best-nail-extensions-near-me-singapore">Best Nail Extensions SG</a></li>
+                        <li><a href="/pamper-yourself-home-manicure-pedicure-service">Pamper Yourself At Home Service</a></li>
+                        <li><a href="/pamper-yourself-home-manicure-pedicure">Pamper Yourself Home Mani-Pedi</a></li>
+                        <li><a href="/home-manicure-pedicure-singapores-finest-nail-care">Singapore's Finest Home Nail Care</a></li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+    </div>
     <!-- ─── CONTACT TAB ─── -->
     <div id="contactTab" class="tab-content" style="display: none;">
         <div class="contact-box">
             <h2 class="section-title" style="margin-bottom: 16px; margin-top: 0;">Book Your Session</h2>
-            <p>Ready for a salon experience at home? Reach out to schedule your appointment today.</p>
+            <p>WhatsApp is the fastest way to book your in-home or bedside appointment.</p>
 
-            <span class="contact-number">+65 88497676</span>
+            <div style="margin: 22px 0 8px;">
+                <a href="https://wa.me/6588497676?text=Hi%20Manicure%20Home%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="wa-primary-btn track-whatsapp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>Message on WhatsApp</span></a>
+            </div>
 
-            <p style="margin-bottom: 24px; font-size: 0.9rem;">Available on WhatsApp and Calls<br />Mon–Sun: 9:00 AM – 8:00 PM</p>
+            <p class="contact-secondary-label">Prefer to call?</p>
+            <a href="tel:+6588497676" class="contact-number track-call">+65 88497676</a>
+
+            <p style="margin-bottom: 24px; font-size: 0.9rem;">Mon–Sun: 9:00 AM – 8:00 PM &middot; Islandwide Singapore</p>
 
             <div class="social-links">
 
@@ -1415,7 +1849,10 @@
             <img class="lightbox-content" id="lightbox-img" alt="Enlarged Poster" decoding="async" />
             <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next poster">&#8250;</button>
         </div>
-        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <div class="lightbox-footer">
+            <p class="lightbox-caption" id="lightbox-caption"></p>
+            <a id="lightbox-book" href="https://wa.me/6588497676" target="_blank" rel="noopener noreferrer" class="lightbox-book-btn track-whatsapp"><svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><span>Book This Service on WhatsApp</span></a>
+        </div>
     </dialog>
 
     <!-- ─── COOKIE CONSENT BANNER ─── -->
@@ -1532,31 +1969,71 @@
             });
         }
 
-        // ─── LIGHTBOX (<dialog> with light-dismiss, keyboard & touch swipe) ───
+        // ─── POSTER CATEGORY FILTERS ───
+        const filterPills = Array.from(document.querySelectorAll('.filter-pill'));
+        const mainPosterGrid = document.querySelector('.poster-grid');
+        const bottomTwoGrid = document.querySelector('.poster-grid--bottom-two');
+        const posterCards = Array.from(document.querySelectorAll('.poster-card'));
+        const bottomTwoCards = bottomTwoGrid ? Array.from(bottomTwoGrid.querySelectorAll('.poster-card')) : [];
+
+        function getVisibleCards() {
+            return posterCards.filter(card => !card.classList.contains('hidden'));
+        }
+
+        filterPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                const filter = pill.dataset.filter;
+                filterPills.forEach(p => p.setAttribute('aria-pressed', String(p === pill)));
+                if (filter === 'all' && bottomTwoGrid) {
+                    bottomTwoCards.forEach(card => bottomTwoGrid.appendChild(card));
+                    bottomTwoGrid.classList.remove('hidden');
+                } else if (bottomTwoGrid) {
+                    bottomTwoCards.forEach(card => mainPosterGrid.appendChild(card));
+                    bottomTwoGrid.classList.add('hidden');
+                }
+                posterCards.forEach(card => {
+                    const match = filter === 'all' || card.dataset.category === filter;
+                    card.classList.toggle('hidden', !match);
+                });
+            });
+        });
+
+        // ─── LIGHTBOX (<dialog> with light-dismiss, keyboard, touch swipe & WhatsApp booking) ───
         const lightbox = document.getElementById('lightbox');
         const lightboxImg = document.getElementById('lightbox-img');
         const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxBook = document.getElementById('lightbox-book');
         const lightboxCounter = document.getElementById('lightbox-counter');
         const closeBtn = document.getElementById('lightbox-close');
         const prevBtn = document.getElementById('lightbox-prev');
         const nextBtn = document.getElementById('lightbox-next');
-        const posterCards = Array.from(document.querySelectorAll('.poster-card'));
-        const posterItems = posterCards.map(card => {
-            const img = card.querySelector('img');
-            return {
-                src: img.currentSrc || img.src,
-                alt: img.alt || 'Service Poster'
-            };
-        });
+        let posterItems = [];
         let currentPosterIndex = 0;
 
+        function buildItem(card) {
+            const img = card.querySelector('img');
+            const titleEl = card.querySelector('.poster-title');
+            const priceEl = card.querySelector('.poster-price');
+            const label = titleEl && priceEl ? titleEl.textContent + ' (' + priceEl.textContent + ')' : (img.alt || 'this service');
+            return {
+                src: img.currentSrc || img.src,
+                alt: img.alt || 'Service Poster',
+                label: label
+            };
+        }
+
         function showPoster(index) {
+            if (!posterItems.length) return;
             currentPosterIndex = (index + posterItems.length) % posterItems.length;
             const item = posterItems[currentPosterIndex];
             lightboxImg.src = item.src;
             lightboxImg.alt = item.alt;
-            lightboxCaption.textContent = item.alt;
+            lightboxCaption.textContent = item.label;
             lightboxCounter.textContent = (currentPosterIndex + 1) + ' / ' + posterItems.length;
+            if (lightboxBook) {
+                const msg = "Hi Manicure Home, I'd like to book " + item.label + ".";
+                lightboxBook.href = 'https://wa.me/6588497676?text=' + encodeURIComponent(msg);
+            }
 
             // Preload adjacent posters for instant swipe/arrow switching
             const nextImg = new Image();
@@ -1565,9 +2042,12 @@
             prevImg.src = posterItems[(currentPosterIndex - 1 + posterItems.length) % posterItems.length].src;
         }
 
-        posterCards.forEach((card, index) => {
+        posterCards.forEach(card => {
             card.addEventListener('click', () => {
-                showPoster(index);
+                const visible = getVisibleCards();
+                posterItems = visible.map(buildItem);
+                const idx = Math.max(0, visible.indexOf(card));
+                showPoster(idx);
                 if (typeof lightbox.showModal === 'function') {
                     lightbox.showModal();
                 } else {
@@ -1577,7 +2057,7 @@
                 // Track poster view event
                 trackEvent('view_poster', {
                     'event_category': 'engagement',
-                    'event_label': posterItems[index].alt
+                    'event_label': posterItems[idx].alt
                 });
             });
         });
@@ -1651,93 +2131,20 @@
             });
         });
 
-        // Track phone number clicks
-        const phoneNumber = document.querySelector('.contact-number');
-        if (phoneNumber) {
-            phoneNumber.addEventListener('click', function() {
+        // Track phone call clicks
+        document.querySelectorAll('.track-call').forEach(link => {
+            link.addEventListener('click', function() {
                 trackEvent('generate_lead', {
                     'event_category': 'conversion',
                     'event_label': 'Phone Call Click',
                     'value': 1
                 });
-                // Fire Google Ads Conversion
                 if (typeof gtag === 'function') {
                     gtag('event', 'conversion', {'send_to': 'AW-18492550691/ehVeCJuz45gdEKPc9_FE'});
                 }
             });
-        }
+        });
 
-        // ─── SPARKLE CANVAS ───
-        const canvas = document.getElementById('sparkleCanvas');
-        const ctx = canvas.getContext('2d');
-        let width, height;
-        const sparkles = [];
-
-        class Sparkle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * width;
-                this.y = Math.random() * height;
-                this.size = Math.random() * 2 + 0.5;
-                this.speedY = Math.random() * 0.5 - 0.25;
-                this.speedX = Math.random() * 0.5 - 0.25;
-                this.life = Math.random() * 100 + 50;
-                this.maxLife = this.life;
-                this.alpha = 0;
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
-                this.life--;
-
-                if (this.maxLife - this.life < 20) {
-                    this.alpha += 0.05;
-                } else if (this.life < 20) {
-                    this.alpha -= 0.05;
-                }
-
-                if (this.alpha < 0) this.alpha = 0;
-                if (this.alpha > 0.8) this.alpha = 0.8;
-
-                if (this.life <= 0 || this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-                    this.reset();
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255, 255, 255, ' + this.alpha + ')';
-                ctx.fill();
-            }
-        }
-
-        function resizeCanvas() {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-
-            const target = window.innerWidth < 768 ? 30 : 75;
-            while (sparkles.length < target) {
-                sparkles.push(new Sparkle());
-            }
-            while (sparkles.length > target) {
-                sparkles.pop();
-            }
-        }
-
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
-
-        function animateSparkles() {
-            ctx.clearRect(0, 0, width, height);
-            for (let i = 0; i < sparkles.length; i++) {
-                sparkles[i].update();
-                sparkles[i].draw();
-            }
-            requestAnimationFrame(animateSparkles);
-        }
-        animateSparkles();
     </script>
 </body>
 </html>
