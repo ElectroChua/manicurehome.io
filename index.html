@@ -1992,7 +1992,7 @@
     </dialog>
 
     <!-- ─── COOKIE CONSENT BANNER ─── -->
-    <div id="cookieBanner" class="cookie-banner">
+    <div id="cookieBanner" class="cookie-banner hidden">
         <p>
             🍪 We use cookies to improve your browsing experience and measure booking inquiries. Read our
             <a href="/privacy-policy">Privacy Policy</a>.
@@ -2055,18 +2055,18 @@
         }
 
         (function initCookieBanner() {
+            const cookieBanner = document.getElementById('cookieBanner');
             const consent = getCookie('cookie_consent');
-            if (consent) {
-                document.getElementById('cookieBanner').classList.add('hidden');
+            if (!consent) {
+                cookieBanner.classList.remove('hidden');
+            } else if (consent === 'accepted' && typeof gtag === 'function') {
                 // If consent was previously given, update Google Ads immediately
-                if (consent === 'accepted' && typeof gtag === 'function') {
-                    gtag('consent', 'update', {
-                        'ad_storage': 'granted',
-                        'ad_user_data': 'granted',
-                        'ad_personalization': 'granted',
-                        'analytics_storage': 'granted'
-                    });
-                }
+                gtag('consent', 'update', {
+                    'ad_storage': 'granted',
+                    'ad_user_data': 'granted',
+                    'ad_personalization': 'granted',
+                    'analytics_storage': 'granted'
+                });
             }
             updateWhatsAppPosition();
         })();
